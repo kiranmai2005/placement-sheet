@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Abhilash — Placement 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══ THEME ══════════════════════════════════════════ */
+[data-theme="dark"]{
+  --bg:#0f0d1a;--bg2:#150f2a;--surf:rgba(196,181,253,0.05);--surf2:rgba(196,181,253,0.09);
+  --border:rgba(196,181,253,0.14);--bh:rgba(196,181,253,0.28);
+  --c1:#c4b5fd;--c2:#6ee7b7;--c3:#fca5a5;--c4:#93c5fd;--gold:#fde68a;
+  --text:#ede9fe;--muted:#a89fc8;--dim:#4a4060;
+  --E:#6ee7b7;--M:#fde68a;--H:#fca5a5;
+  --card:#1a1530;--hdr:#100e1e;
+}
+[data-theme="light"]{
+  --bg:#f7f5ff;--bg2:#eeeaff;--surf:rgba(255,255,255,0.9);--surf2:rgba(255,255,255,1);
+  --border:rgba(124,107,205,0.18);--bh:rgba(124,107,205,0.35);
+  --c1:#7c6bcd;--c2:#0d9488;--c3:#dc6f5a;--c4:#3b82f6;--gold:#d97706;
+  --text:#2a2440;--muted:#6b6280;--dim:#b0a8c8;
+  --E:#0d9488;--M:#d97706;--H:#dc6f5a;
+  --card:#ffffff;--hdr:#f0eeff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:15px;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;transition:background 0.4s,color 0.4s;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* ══ THEME TOGGLE ══════════════════════════════════ */
+.theme-toggle{
+  width:48px;height:26px;background:var(--surf2);border:1px solid var(--border);
+  border-radius:13px;cursor:pointer;position:relative;flex-shrink:0;transition:all 0.3s;
+}
+.theme-toggle::before{
+  content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--c1);transition:transform 0.35s cubic-bezier(0.23,1,0.32,1);
+  box-shadow:0 0 8px rgba(196,181,253,0.4);
+}
+[data-theme="light"] .theme-toggle::before{transform:translateX(22px);background:var(--gold);}
+.theme-icons{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 5px;font-size:0.6rem;pointer-events:none;}
+
+/* ══ HEADER ════════════════════════════════════════ */
+#hdr{
+  background:var(--hdr);border-bottom:1px solid var(--border);
+  padding:18px 48px 14px;position:sticky;top:0;z-index:500;
+  backdrop-filter:blur(20px);transition:background 0.4s;
+}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.hdr-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.07em;line-height:1;}
+.hdr-title .g{background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.hdr-sub{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;margin-top:4px;text-transform:uppercase;}
+
+
+/* ══ PROGRESS BARS ═════════════════════════════════ */
+.prog-strip{display:flex;gap:20px;padding:10px 48px;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center;background:var(--hdr);transition:background 0.4s;}
+.ps-item{display:flex;align-items:center;gap:8px;flex:1;min-width:160px;}
+.ps-lbl{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;}
+.ps-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.ps-fill{height:100%;border-radius:3px;transition:width 0.5s cubic-bezier(0.23,1,0.32,1);}
+.fill-dsa{background:linear-gradient(90deg,var(--c1),var(--c4));}
+.fill-aiml{background:linear-gradient(90deg,var(--c2),var(--c4));}
+.fill-cs{background:linear-gradient(90deg,var(--gold),var(--c3));}
+.ps-pct{font-family:'JetBrains Mono',monospace;font-size:0.65rem;white-space:nowrap;font-weight:500;}
+
+/* ══ TABS ═══════════════════════════════════════════ */
+.tab-nav{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 48px;background:var(--hdr);overflow-x:auto;transition:background 0.4s;}
+.tab-btn{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;padding:12px 20px;cursor:pointer;color:var(--muted);border:none;background:transparent;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.on{color:var(--c1);border-bottom-color:var(--c1);}
+.tab-pane{display:none;}
+.tab-pane.on{display:block;animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══ SCHEDULE TAB ═══════════════════════════════════ */
+.today-banner{
+  margin:20px 48px;padding:20px 28px;
+  background:linear-gradient(135deg,rgba(196,181,253,0.08),rgba(110,231,183,0.06));
+  border:1px solid var(--bh);border-radius:10px;position:relative;overflow:hidden;
+}
+.today-banner::before{content:'TODAY';position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(196,181,253,0.04);letter-spacing:0.2em;pointer-events:none;}
+.tb-label{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--c2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;}
+.tb-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.04em;color:var(--text);margin-bottom:14px;}
+.tb-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.tb-col{background:var(--surf);border:1px solid var(--border);padding:12px 16px;border-radius:8px;}
+.tb-col-lbl{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
+.tb-col-val{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+.tb-col-val strong{color:var(--text);}
+
+.sched-wrap{max-width:1100px;margin:0 auto;padding:16px 48px 60px;}
+.week-card{margin-bottom:16px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card);transition:background 0.4s;}
+.week-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;cursor:pointer;background:var(--surf);transition:background 0.2s;border-bottom:1px solid var(--border);}
+.week-head:hover{background:var(--surf2);}
+.wh-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.06em;color:var(--text);}
+.wh-prog{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);}
+.week-days{display:flex;flex-direction:column;}
+.day-row{display:grid;grid-template-columns:100px 1fr 1fr 36px;border-bottom:1px solid var(--border);transition:background 0.15s;}
+.day-row:last-child{border-bottom:none;}
+.day-row:hover{background:var(--surf);}
+.day-row.is-today{background:rgba(196,181,253,0.06);}
+.day-row.is-done{opacity:0.55;}
+.dr-date{padding:12px 14px;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.dr-wd{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;}
+.dr-dd{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--c1);line-height:1;margin-top:1px;}
+.dr-mo{font-family:'JetBrains Mono',monospace;font-size:0.52rem;color:var(--dim);text-transform:uppercase;}
+.today-pip{background:var(--gold);color:#000;font-family:'JetBrains Mono',monospace;font-size:0.45rem;padding:1px 5px;border-radius:3px;margin-top:3px;font-weight:700;letter-spacing:0.06em;}
+.dr-dsa,.dr-eve{padding:10px 14px;border-right:1px solid var(--border);}
+.dr-eve{border-right:none;}
+.dr-sec-lbl{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.dr-topic{font-size:0.82rem;color:var(--text);font-weight:500;line-height:1.3;}
+.dr-sub{font-size:0.72rem;color:var(--muted);margin-top:3px;line-height:1.5;}
+.dr-pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.52rem;padding:1px 7px;border-radius:10px;margin-top:4px;}
+.pill-aiml{background:rgba(110,231,183,0.1);color:var(--c2);border:1px solid rgba(110,231,183,0.2);}
+.pill-cs{background:rgba(253,230,138,0.1);color:var(--gold);border:1px solid rgba(253,230,138,0.2);}
+.dr-chk-wrap{display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.dr-chk{width:18px;height:18px;border:1.5px solid var(--dim);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.dr-chk::after{content:'✓';font-size:0.6rem;color:#fff;opacity:0;font-weight:700;}
+.day-row.is-done .dr-chk{background:var(--c2);border-color:var(--c2);}
+.day-row.is-done .dr-chk::after{opacity:1;}
+
+/* ══ SHARED COMPONENTS ══════════════════════════════ */
+.wrap{max-width:1100px;margin:0 auto;padding:20px 48px 60px;}
+.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--c1);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:6px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.04em;color:var(--text);margin-bottom:20px;}
+.sec-title .g{background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.ctrl-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+.srch{background:var(--surf);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.72rem;padding:8px 13px;outline:none;transition:border-color 0.2s;border-radius:6px;min-width:240px;}
+.srch:focus{border-color:var(--c1);}
+.srch::placeholder{color:var(--dim);}
+.fbtn{background:var(--surf);border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.6rem;padding:5px 12px;cursor:pointer;transition:all 0.18s;text-transform:uppercase;letter-spacing:0.05em;border-radius:6px;}
+.fbtn:hover,.fbtn.on{background:rgba(196,181,253,0.1);border-color:var(--c1);color:var(--c1);}
+.fbtn.onE{background:rgba(110,231,183,0.1);border-color:var(--E);color:var(--E);}
+.fbtn.onM{background:rgba(253,230,138,0.1);border-color:var(--M);color:var(--M);}
+.fbtn.onH{background:rgba(252,165,165,0.1);border-color:var(--H);color:var(--H);}
+.fbtn.danger{margin-left:auto;}
+.fbtn.danger:hover{border-color:var(--c3);color:var(--c3);}
+
+/* Stats row */
+.stat-row{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.sb{background:var(--card);border:1px solid var(--border);padding:8px 16px;text-align:center;border-radius:8px;min-width:70px;transition:background 0.4s;}
+.sb-n{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;line-height:1;}
+.sb-l{font-family:'JetBrains Mono',monospace;font-size:0.52rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;}
+
+/* ══ DSA TOPIC BLOCKS ═══════════════════════════════ */
+.t-block{margin-bottom:24px;}
+.t-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px 8px 0 0;transition:background 0.4s;}
+.t-ico{font-size:1.2rem;}
+.t-nm{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.06em;color:var(--text);}
+.t-note{font-family:'JetBrains Mono',monospace;font-size:0.57rem;color:var(--dim);margin-left:8px;flex:1;}
+.t-pw{text-align:right;flex-shrink:0;}
+.t-pn{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);}
+.t-bar{width:64px;height:3px;background:var(--border);border-radius:2px;margin-top:3px;overflow:hidden;}
+.t-fill{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px;transition:width 0.3s;}
+
+.sub-lbl{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--c1);letter-spacing:0.12em;text-transform:uppercase;padding:6px 14px 3px;background:rgba(196,181,253,0.03);border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.p-list{border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;overflow:hidden;}
+.p-row{display:grid;grid-template-columns:22px 1fr 68px 80px 80px;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--border);transition:all 0.15s;cursor:pointer;}
+.p-row:last-child{border-bottom:none;}
+.p-row:hover{background:var(--surf2);}
+.p-row.done{background:rgba(110,231,183,0.04);}
+.p-row.done .p-nm{text-decoration:line-through;color:var(--dim);}
+.p-row.gone{display:none;}
+.chk{width:15px;height:15px;border:1.5px solid var(--dim);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;}
+.chk::after{content:'✓';font-size:0.55rem;color:#000;opacity:0;font-weight:800;}
+.p-row.done .chk{background:var(--c2);border-color:var(--c2);}
+.p-row.done .chk::after{opacity:1;}
+.p-nm{font-size:0.82rem;color:var(--text);line-height:1.3;}
+.p-pat{font-family:'JetBrains Mono',monospace;font-size:0.56rem;color:var(--dim);margin-top:1px;}
+.diff{font-family:'JetBrains Mono',monospace;font-size:0.58rem;padding:2px 8px;text-align:center;border-radius:10px;}
+.dE{background:rgba(110,231,183,0.1);color:var(--E);border:1px solid rgba(110,231,183,0.2);}
+.dM{background:rgba(253,230,138,0.1);color:var(--M);border:1px solid rgba(253,230,138,0.2);}
+.dH{background:rgba(252,165,165,0.1);color:var(--H);border:1px solid rgba(252,165,165,0.2);}
+.p-date{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--dim);text-align:center;}
+.p-lnk{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);text-decoration:none;padding:3px 8px;border:1px solid var(--border);display:block;text-align:center;transition:all 0.15s;border-radius:4px;}
+.p-lnk:hover{color:var(--c1);border-color:var(--c1);}
+.p-lnk.g:hover{color:var(--c2);border-color:var(--c2);}
+.faang-badge{display:inline-block;background:rgba(252,165,165,0.1);border:1px solid rgba(252,165,165,0.25);color:var(--c3);font-family:'JetBrains Mono',monospace;font-size:0.48rem;padding:1px 6px;border-radius:3px;margin-left:5px;vertical-align:middle;letter-spacing:0.05em;}
+
+/* ══ AIML + CS CARDS ════════════════════════════════ */
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:background 0.4s,border-color 0.2s;}
+.topic-card:hover{border-color:var(--bh);}
+.topic-card.done{background:rgba(110,231,183,0.03);}
+.topic-card.done .tc-chk{background:var(--c2);border-color:var(--c2);}
+.topic-card.done .tc-chk::after{opacity:1;}
+.topic-card.done .tc-title-txt{text-decoration:line-through;color:var(--dim);}
+.tc-head{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:default;}
+.tc-chk{width:18px;height:18px;border:1.5px solid var(--dim);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all 0.15s;}
+.tc-chk::after{content:'✓';font-size:0.62rem;color:#000;opacity:0;font-weight:800;}
+.tc-info{flex:1;}
+.tc-title-txt{font-size:0.88rem;font-weight:600;color:var(--text);}
+.tc-meta{display:flex;gap:8px;margin-top:3px;align-items:center;}
+.tc-date{font-family:'JetBrains Mono',monospace;font-size:0.56rem;padding:1px 7px;border-radius:10px;}
+.date-aiml{background:rgba(110,231,183,0.1);color:var(--c2);border:1px solid rgba(110,231,183,0.2);}
+.date-cs{background:rgba(253,230,138,0.1);color:var(--gold);border:1px solid rgba(253,230,138,0.2);}
+.tc-cat{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;}
+.tc-toggle{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--dim);padding:3px 9px;border:1px solid var(--border);cursor:pointer;transition:all 0.18s;border-radius:4px;flex-shrink:0;}
+.tc-toggle:hover{color:var(--c1);border-color:var(--c1);}
+.tc-body{display:none;padding:0 16px 14px 46px;}
+.tc-body.open{display:block;}
+.iq-list{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.iq-li{display:flex;align-items:flex-start;gap:9px;cursor:pointer;}
+.iq-chk{width:13px;height:13px;border:1px solid var(--dim);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px;transition:all 0.15s;}
+.iq-chk::after{content:'✓';font-size:0.48rem;color:#000;opacity:0;font-weight:800;}
+.iq-li.done .iq-chk{background:var(--c1);border-color:var(--c1);}
+.iq-li.done .iq-chk::after{opacity:1;}
+.iq-li.done .iq-txt{text-decoration:line-through;color:var(--dim);}
+.iq-txt{font-size:0.8rem;color:var(--muted);line-height:1.55;}
+
+/* ══ TOPIC FILTER PILLS ═════════════════════════════ */
+.filter-scroll{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+
+/* ══ RESPONSIVE ═════════════════════════════════════ */
+@media(max-width:768px){
+  #hdr,.prog-strip,.tab-nav,.sched-wrap,.wrap,.today-banner{padding-left:14px;padding-right:14px;}
+  .today-banner{margin-left:14px;margin-right:14px;}
+  .tb-cols{grid-template-columns:1fr;}
+  .p-row{grid-template-columns:20px 1fr 58px;}
+  .p-date,.p-lnk{display:none;}
+  .day-row{grid-template-columns:80px 1fr 1fr 32px;}
+  .tab-btn{padding:10px 12px;font-size:0.58rem;}
+  .cd-wrap{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div id="hdr">
+  <div class="hdr-row">
+    <div>
+      <div class="hdr-title">ABHILASH — <span class="g">PLACEMENT 2026</span></div>
+      
+    </div>
+    <div class="hdr-right">
+      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+        <div class="theme-icons"><span>🌙</span><span>☀️</span></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROGRESS STRIP ══ -->
+<div class="prog-strip">
+  <div class="ps-item">
+    <div class="ps-lbl">DSA</div>
+    <div class="ps-bar"><div class="ps-fill fill-dsa" id="pb-dsa" style="width:0%"></div></div>
+    <div class="ps-pct" id="pp-dsa" style="color:var(--c1)">0%</div>
+  </div>
+  <div class="ps-item">
+    <div class="ps-lbl">AIML</div>
+    <div class="ps-bar"><div class="ps-fill fill-aiml" id="pb-aiml" style="width:0%"></div></div>
+    <div class="ps-pct" id="pp-aiml" style="color:var(--c2)">0%</div>
+  </div>
+  <div class="ps-item">
+    <div class="ps-lbl">Core CS</div>
+    <div class="ps-bar"><div class="ps-fill fill-cs" id="pb-cs" style="width:0%"></div></div>
+    <div class="ps-pct" id="pp-cs" style="color:var(--gold)">0%</div>
+  </div>
+</div>
+
+<!-- ══ TABS ══ -->
+<div class="tab-nav">
+  <button class="tab-btn on" onclick="switchTab('sch',this)">📅 Schedule</button>
+  <button class="tab-btn" onclick="switchTab('dsa',this)">💻 DSA Tracker</button>
+  <button class="tab-btn" onclick="switchTab('aiml',this)">🧠 AIML + GenAI</button>
+  <button class="tab-btn" onclick="switchTab('cs',this)">📚 Core CS</button>
+</div>
+
+<!-- ══════════════ TAB: SCHEDULE ══════════════ -->
+<div class="tab-pane on" id="tab-sch">
+  <div class="sched-wrap" id="schedWrap"></div>
+</div>
+
+<!-- ══════════════ TAB: DSA ══════════════ -->
+<div class="tab-pane" id="tab-dsa">
+  <div class="wrap">
+    <div class="sec-eyebrow">Striver A2Z + FAANG/MAANG Track</div>
+    <div class="sec-title">DSA <span class="g">MASTER TRACKER</span></div>
+    <div class="ctrl-row">
+      <input class="srch" id="dsaSrch" type="text" placeholder="🔍 Search problem or pattern..." oninput="dsaFilter()"/>
+      <button class="fbtn on" id="df-all" onclick="setDiff('all',this)">All</button>
+      <button class="fbtn" id="df-E" onclick="setDiff('E',this)">Easy</button>
+      <button class="fbtn" id="df-M" onclick="setDiff('M',this)">Medium</button>
+      <button class="fbtn" id="df-H" onclick="setDiff('H',this)">Hard</button>
+      <button class="fbtn" id="df-F" onclick="setDiff('F',this)">FAANG Only</button>
+      <button class="fbtn danger" onclick="resetSec('dsa')">Reset DSA</button>
+    </div>
+    <div class="stat-row" id="dsaStat"></div>
+    <div id="dsaContent"></div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB: AIML ══════════════ -->
+<div class="tab-pane" id="tab-aiml">
+  <div class="wrap">
+    <div class="sec-eyebrow">AIML · DL · NLP · LLMs · GenAI Track</div>
+    <div class="sec-title">INTERVIEW <span class="g">READY</span></div>
+    <div style="background:rgba(110,231,183,0.07);border:1px solid rgba(110,231,183,0.18);border-radius:8px;padding:13px 18px;margin-bottom:18px;font-size:0.83rem;color:var(--muted);line-height:1.7;">
+      <strong style="color:var(--text);">Strategy:</strong> Expand each topic → Answer every question out loud from memory → tick it. Connect each concept to your projects prep. That's how you win AIML interviews.
+    </div>
+    <div class="filter-scroll" id="aimlFilters"></div>
+    <div id="aimlContent"></div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB: CORE CS ══════════════ -->
+<div class="tab-pane" id="tab-cs">
+  <div class="wrap">
+    <div class="sec-eyebrow">OOP · OS · DBMS · Networks · System Design</div>
+    <div class="sec-title">CORE CS <span class="g">FUNDAMENTALS</span></div>
+    <div style="background:rgba(253,230,138,0.07);border:1px solid rgba(253,230,138,0.18);border-radius:8px;padding:13px 18px;margin-bottom:18px;font-size:0.83rem;color:var(--muted);line-height:1.7;">
+      <strong style="color:var(--text);">Strategy:</strong> You have notes — don't re-read them. For each topic, answer from memory first. Gap = what you study again tomorrow. These questions appear in 80%+ of product company interviews.
+    </div>
+    <div class="filter-scroll" id="csFilters"></div>
+    <div id="csContent"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════════════
+function toggleTheme(){
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('pos_theme',h.dataset.theme);
+}
+const st=localStorage.getItem('pos_theme');
+if(st)document.documentElement.dataset.theme=st;
+
+// ═══════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════
+const SK='amg_pos2';
+function ld(){try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch{return{}}}
+function sv(d){localStorage.setItem(SK,JSON.stringify(d))}
+let S=ld();
+
+
+
+// ═══════════════════════════════════════════════════
+// SCHEDULE DATA
+// ═══════════════════════════════════════════════════
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+const SCHED=[
+  {d:'2026-05-16',dsa:'Arrays — Two Pointer & Hashing',dsaSub:'Two Sum · Contains Duplicate · Valid Palindrome · Two Sum II · Best Time Buy & Sell',eve:'OOP — 4 Pillars + Abstraction vs Encapsulation',cat:'CS',note:'Day 1. No pressure. Hashing + Two Pointer covers 30% of all array questions.'},
+  {d:'2026-05-17',dsa:'Arrays — Two Pointer (Medium-Hard)',dsaSub:'3Sum · 3Sum Closest · 4Sum · Container With Most Water · Sort Colors',eve:'OOP — SOLID Principles + when to break them',cat:'CS',note:'3Sum is THE template for all multi-pointer problems. Master it cold today.'},
+  {d:'2026-05-18',dsa:'Arrays — Prefix Sum & Kadane\'s',dsaSub:'Maximum Subarray · Max Product Subarray · Product Except Self · Max Sum Circular',eve:'OOP — Design Patterns (Singleton, Factory, Observer, Strategy)',cat:'CS',note:'Kadane\'s is the most elegant O(n) pattern. Understand WHY it works.'},
+  {d:'2026-05-19',dsa:'Arrays — Hard Prefix + Intervals',dsaSub:'Subarray Sum=K · Contiguous Array · Count Range Sum · Merge Intervals · Insert Interval',eve:'OS — Process vs Thread, PCB, Context Switching, Process States',cat:'CS',note:'Prefix sum + hashing = can solve ANY subarray problem. That combo is gold.'},
+  {d:'2026-05-20',dsa:'Arrays — Matrix + Hard Sorting',dsaSub:'Rotate Image · Set Matrix Zeroes · Spiral Matrix · Trapping Rain Water · First Missing Positive',eve:'OS — CPU Scheduling (FCFS, SJF, Round Robin, Priority)',cat:'CS',note:'Trapping Rain Water = solve it 3 ways: brute, prefix arrays, two pointer.'},
+  {d:'2026-05-21',dsa:'Arrays — FAANG Hard',dsaSub:'Majority Element II · Next Permutation · Reverse Pairs · Count Inversions · Max Points on Line',eve:'OS — Deadlocks (4 conditions, Banker\'s Algorithm, RAG)',cat:'CS',note:'Reverse Pairs (LC493) is a FAANG favourite. It needs merge sort.'},
+  {d:'2026-05-22',dsa:'Strings — Sliding Window',dsaSub:'Longest Substring No Repeat · Min Window Substring · Longest Repeating Replacement · Find All Anagrams · Permutation in String',eve:'OS — Memory Management (Paging, Segmentation, Virtual Memory, TLB)',cat:'CS',note:'Sliding window has ONE template. Once you see it, all string problems look the same.'},
+  {d:'2026-05-23',dsa:'Strings — Hard Window + Palindrome',dsaSub:'Substring All Words · Longest Palindromic Substring · Palindromic Substrings Count · Shortest Palindrome KMP',eve:'OS — Synchronization (Mutex, Semaphore, Producer-Consumer)',cat:'CS',note:'Shortest Palindrome uses KMP. This is the kind of problem FAANG loves.'},
+  {d:'2026-05-24',dsa:'Strings — DP + Matching',dsaSub:'Longest Palindromic Subsequence · Min Insertions Palindrome · Wildcard Matching · Regular Expression Matching · Edit Distance',eve:'DBMS — Normalization (1NF to BCNF) + Keys + Dependencies',cat:'CS',note:'Regex Matching is one of the hardest 2D DP problems. Don\'t skip it.'},
+  {d:'2026-05-25',dsa:'Strings — Manipulation + KMP',dsaSub:'Group Anagrams · Decode String · Basic Calculator · String to Integer · KMP Algorithm · Valid Number',eve:'DBMS — Indexing (B-tree, Hash, Clustered vs Non-clustered)',cat:'CS',note:'KMP is mandatory for any FAANG interview involving strings. Own it.'},
+  {d:'2026-05-26',dsa:'Binary Search — Classic',dsaSub:'Binary Search · First & Last Position · Search Rotated Array · Search Rotated Duplicates · Find Minimum Rotated',eve:'DBMS — SQL Deep Dive (Window Functions, CTEs, Complex Joins)',cat:'CS',note:'Binary Search template: lo=0, hi=n-1, mid=lo+(hi-lo)/2. Never (lo+hi)/2.'},
+  {d:'2026-05-27',dsa:'Binary Search — Hard + 2D',dsaSub:'Find Min Rotated Duplicates · Search 2D Matrix · Search 2D Matrix II · Find Peak Element · Median Two Sorted Arrays',eve:'DBMS — Transactions, ACID, Isolation Levels (Dirty/Phantom/Non-repeatable reads)',cat:'CS',note:'Median of Two Sorted Arrays is the hardest Binary Search. It WILL appear.'},
+  {d:'2026-05-28',dsa:'Binary Search — Answer Space',dsaSub:'Koko Eating Bananas · Capacity to Ship · Min Days Bouquets · Split Array Largest Sum · Aggressive Cows',eve:'DBMS — NoSQL vs SQL, CAP Theorem, Sharding, Replication',cat:'CS',note:'BS on Answer: "Can I achieve X?" Yes/No → Binary Search on X. The template is the insight.'},
+  {d:'2026-05-29',dsa:'Binary Search — Hard Answer Space',dsaSub:'Book Allocation · Painter\'s Partition · Minimize Max Distance Gas Station · Kth Missing Number · Sqrt(x) Newton',eve:'Computer Networks — OSI Model (all 7 layers, protocols at each)',cat:'CS',note:'Minimize max distance to gas station is a classic FAANG hard. Understand why BS works here.'},
+  {d:'2026-05-30',dsa:'Linked List — Fast/Slow Pointer',dsaSub:'Middle of LL · LL Cycle Detect · LL Cycle II · Happy Number · Palindrome LL · Find Duplicate Floyd\'s',eve:'Computer Networks — TCP/UDP, 3-way Handshake, Flow/Congestion Control',cat:'CS',note:'Fast/Slow: when two pointers move at different speeds, they WILL meet at cycle.'},
+  {d:'2026-05-31',dsa:'Linked List — Reversal Patterns',dsaSub:'Reverse LL · Reverse LL II · Reverse k-Group · Reorder List · Swap Nodes in Pairs',eve:'Computer Networks — HTTP/HTTPS/HTTP2/HTTP3, DNS, REST, WebSocket',cat:'CS',note:'Reverse k-Group is the hardest reversal. Draw it on paper first. Always.'},
+  {d:'2026-06-01',dsa:'Linked List — Manipulation + Hard',dsaSub:'Merge Two Sorted · Remove Nth Node · Rotate List · Add Two Numbers II · Copy List Random Pointer · Sort List Merge Sort',eve:'System Design — Scalability, Load Balancers (L4 vs L7), Rate Limiting',cat:'CS',note:'Always use a dummy head node. It removes 80% of edge cases in LL problems.'},
+  {d:'2026-06-02',dsa:'Linked List — Design',dsaSub:'LRU Cache · LFU Cache · Flatten Multilevel · Merge K Sorted Lists',eve:'System Design — Caching (Redis, Eviction Policies, Cache Invalidation Strategies)',cat:'CS',note:'LRU Cache = HashMap + Doubly Linked List. Must code this from scratch. No excuses.'},
+  {d:'2026-06-03',dsa:'Stack — Basics + Design',dsaSub:'Valid Parentheses · Min Stack · Evaluate RPN · Decode String · Asteroid Collision · Basic Calculator · Implement Queue Using Stacks',eve:'System Design — Database Sharding, Replication, Message Queues',cat:'CS',note:'Basic Calculator is deceptively hard. It is asked at Google. Spend time on it.'},
+  {d:'2026-06-04',dsa:'Stack — Monotonic Stack I',dsaSub:'Daily Temperatures · Next Greater I · Next Greater II Circular · Next Smaller Element · Previous Greater',eve:'System Design — Design URL Shortener (full walkthrough)',cat:'CS',note:'Monotonic Stack = maintain order invariant. This pattern powers 10+ different problems.'},
+  {d:'2026-06-05',dsa:'Stack — Monotonic Stack II (Hard)',dsaSub:'Largest Rectangle Histogram · Maximal Rectangle Matrix · Sliding Window Maximum · Sum Subarray Minimums · 132 Pattern',eve:'System Design — Design Instagram / News Feed (fanout-on-write vs read)',cat:'CS',note:'Largest Rectangle in Histogram is a FAANG landmark. Asked at Amazon, Goldman, DE Shaw.'},
+  {d:'2026-06-06',dsa:'Trees — DFS Basics + Path',dsaSub:'Invert BT · Max Depth · Diameter · Balanced BT · Same Tree · Subtree · Symmetric · Path Sum trilogy',eve:'ML Core — Linear + Logistic Regression (assumptions, loss, regularization)',cat:'AIML',note:'Every tree problem: what does LEFT subtree return? RIGHT? Combine. That\'s the recursion.'},
+  {d:'2026-06-07',dsa:'Trees — BFS + BST',dsaSub:'Level Order · Right Side View · Zigzag Level · Validate BST · Kth Smallest BST · LCA BST · LCA BT · Recover BST',eve:'ML Core — Decision Trees, Random Forest, Gradient Boosting, XGBoost',cat:'AIML',note:'Validate BST: pass min and max range through recursion. Not just left < root < right.'},
+  {d:'2026-06-08',dsa:'Trees — Advanced + Construction',dsaSub:'Construct BT Preorder+Inorder · Serialize/Deserialize · Flatten BT · Vertical Order · Binary Tree Maximum Path Sum',eve:'ML Core — SVM (kernel trick, margin, soft vs hard), KNN (curse of dimensionality)',cat:'AIML',note:'Binary Tree Max Path Sum: the global max must be tracked separately from return value.'},
+  {d:'2026-06-09',dsa:'Trees — Hard + Tree DP',dsaSub:'Binary Tree Cameras · House Robber III · Count Good Nodes · Morris Traversal · Maximum Width of BT',eve:'ML Core — Bias-Variance, Overfitting, Evaluation Metrics, Cross-Validation',cat:'AIML',note:'House Robber III teaches tree DP: return (with_root, without_root) tuple from each node.'},
+  {d:'2026-06-10',dsa:'Trie',dsaSub:'Implement Trie · Add & Search Words · Word Search II · Longest Word Dictionary · Maximum XOR Pairs Trie',eve:'ML Core — PCA, t-SNE, Clustering (KMeans, DBSCAN, Hierarchical)',cat:'AIML',note:'Maximum XOR using Trie — this is a FAANG gem. Trie stores binary representations.'},
+  {d:'2026-06-11',dsa:'Graphs — BFS Grid',dsaSub:'Number of Islands · Max Area of Island · Flood Fill · Surrounded Regions · Pacific Atlantic · Rotting Oranges · 01 Matrix',eve:'Deep Learning — Neural Nets, Activation Functions, Vanishing Gradient',cat:'AIML',note:'Multi-source BFS: put ALL sources in queue at t=0. Rotting Oranges, 01 Matrix use this.'},
+  {d:'2026-06-12',dsa:'Graphs — BFS Hard + General',dsaSub:'Shortest Path Binary Matrix · Word Ladder · Word Ladder II · Clone Graph · Number of Provinces · Is Graph Bipartite',eve:'Deep Learning — Backpropagation (chain rule, step by step), Weight Initialization',cat:'AIML',note:'Word Ladder II (all shortest paths) is a FAANG hard. BFS + backtracking combined.'},
+  {d:'2026-06-13',dsa:'Graphs — Topological Sort',dsaSub:'Course Schedule I & II · Alien Dictionary · Find Eventual Safe States · Sequence Reconstruction',eve:'Deep Learning — Optimizers (SGD, Momentum, RMSProp, Adam) — when to use each',cat:'AIML',note:'Know BOTH topo sort methods: DFS + reverse-postorder, AND Kahn\'s BFS (in-degree).'},
+  {d:'2026-06-14',dsa:'Graphs — Union Find + Hard',dsaSub:'Accounts Merge · Redundant Connection · Network Connected · Making Large Island · Critical Connections (Bridges) · Articulation Points',eve:'Deep Learning — Regularization (Dropout, BatchNorm, LayerNorm, L1/L2)',cat:'AIML',note:'Critical Connections (LC1192) uses Tarjan\'s bridge algorithm. FAANG loves this.'},
+  {d:'2026-06-15',dsa:'Graphs — Shortest Path / MST',dsaSub:'Network Delay Dijkstra · Cheapest Flights Bellman-Ford · Path Min Effort · Swim Rising Water · Min Cost Connect MST · Floyd-Warshall',eve:'Deep Learning — CNNs (Convolution, Pooling, ResNet, Transfer Learning)',cat:'AIML',note:'Dijkstra = greedy min-heap. Bellman-Ford = DP edge relaxation. Know when to use each.'},
+  {d:'2026-06-16',dsa:'Graphs — FAANG Hard',dsaSub:'Strongly Connected Components (Kosaraju\'s) · Eulerian Path · Bus Routes BFS · Minimum Cost to Cut Sticks · Minimum Spanning Tree Prim\'s',eve:'Deep Learning — RNNs, LSTMs (gate equations), GRUs — when to use each',cat:'AIML',note:'Kosaraju\'s SCC = 2 DFS passes. Step 1: DFS + finish order. Step 2: DFS on reverse graph.'},
+  {d:'2026-06-17',dsa:'Heap — All Patterns',dsaSub:'Kth Largest · K Closest Points · Top K Frequent · Find Median Stream · Sliding Window Median · Merge K Sorted · Task Scheduler · Reorganize String',eve:'Transformers — Attention (Q,K,V), Self-Attention, Scaled Dot Product, Multi-Head',cat:'AIML',note:'Two Heaps: max-heap for lower half, min-heap for upper half. Median = tops of both.'},
+  {d:'2026-06-18',dsa:'Backtracking I',dsaSub:'Subsets · Subsets II · Combination Sum · Combination Sum II · Combination Sum III · Permutations · Permutations II',eve:'Transformers — Full Architecture, Positional Encoding, BERT vs GPT',cat:'AIML',note:'Backtracking template: choose → recurse(i+1) → unchoose. ALL problems use this.'},
+  {d:'2026-06-19',dsa:'Backtracking II — Hard',dsaSub:'N-Queens · N-Queens II · Sudoku Solver · Word Search · Word Search II (Trie) · Palindrome Partitioning · Expression Add Operators',eve:'NLP — Word2Vec, GloVe, Contextual Embeddings, TF-IDF, Tokenization',cat:'AIML',note:'Sudoku Solver is the hardest backtracking. Same template, just more constraints.'},
+  {d:'2026-06-20',dsa:'DP — 1D + Knapsack',dsaSub:'Climbing Stairs · House Robber trilogy · Decode Ways I & II · Word Break I & II · 0/1 Knapsack · Partition Equal Subset · Target Sum · Coin Change I & II',eve:'NLP — BERT (Masked LM, NSP, fine-tuning), GPT (causal LM), T5',cat:'AIML',note:'DP mantra: STATE → TRANSITION → BASE CASE. Define all 3 before writing any code.'},
+  {d:'2026-06-21',dsa:'DP — LCS/LIS Subsequences',dsaSub:'LIS · LIS O(nlogn) · LCS · LCS Substring · Edit Distance · Delete Two Strings · Distinct Subsequences · Interleaving String · Shortest Common Supersequence',eve:'LLMs — GPT training, RLHF, Hallucination, Context Window, Tokenization (BPE)',cat:'AIML',note:'LCS is the parent of Edit Distance, Delete Strings, Min ASCII. Learn one → all follow.'},
+  {d:'2026-06-22',dsa:'DP — Grid + Interval',dsaSub:'Unique Paths I & II · Min Path Sum · Triangle · Dungeon Game · Cherry Pickup II · Burst Balloons · Matrix Chain · Palindrome Partitioning II',eve:'LLMs — Prompting (Zero-shot, Few-shot, CoT, ReAct), In-context Learning',cat:'AIML',note:'Interval DP: think "which element goes LAST in range [i,j]?" — Burst Balloons uses this.'},
+  {d:'2026-06-23',dsa:'DP — Stocks + Bitmask + String',dsaSub:'All 6 Stock Problems · Partition K Subsets Bitmask · TSP Bitmask · Regular Expr Matching · Scramble String · Wildcard Matching',eve:'GenAI — RAG Pipeline (chunking, embedding, retrieval, re-ranking)',cat:'AIML',note:'Scramble String (LC87) is a 3D DP / memoization. Google asks this. It\'s hard.'},
+  {d:'2026-06-24',dsa:'Greedy',dsaSub:'Gas Station · Partition Labels · Non-overlapping Intervals · Job Sequencing · Candy · Remove K Digits · Largest Number · Minimum Platforms · Activity Selection',eve:'GenAI — LangGraph Agents, Tool Use, AI Orchestration',cat:'AIML',note:'After every greedy problem ask: WHY does greedy work here? What\'s the exchange argument?'},
+  {d:'2026-06-25',dsa:'Bit Manipulation + Math',dsaSub:'Single Number trilogy · Number of 1 Bits · Counting Bits · Sum Two Integers · Maximum XOR Trie · Josephus · Count Primes Sieve · Pow(x,n)',eve:'GenAI — Vector Databases (FAISS, Pinecone), Embedding Models, ANN Search',cat:'AIML',note:'XOR properties: a^a=0, a^0=a. n&(n-1) clears last set bit. These two facts unlock everything.'},
+  {d:'2026-06-26',dsa:'Segment Tree + Advanced Design',dsaSub:'Range Sum Query BIT · Count Smaller After Self · Reverse Pairs BIT · Count of Range Sum · Design Twitter · LRU Cache · Time-Based KV Store · Snapshot Array',eve:'GenAI — Prompt Engineering, Prompt Injection, System Prompts',cat:'AIML',note:'Segment Tree and BIT appear in Oracle, Goldman final rounds. Know range query updates.'},
+  {d:'2026-06-27',dsa:'Cyclic Sort + Sliding Window Hard',dsaSub:'Missing Number · Find All Disappeared · Set Mismatch · First Missing Positive · Minimum Window Substring · Sliding Window Maximum · Max Consecutive Ones III',eve:'Full AIML Revision — Answer all ML Core topics from memory',cat:'AIML',note:'Use this day to consolidate. Answer every ML Core concept cold.'},
+  {d:'2026-06-28',dsa:'Graph + Tree FAANG Review',dsaSub:'Critical Connections · Minimum Cut (FAANG) · Maximum Flow (concept) · Minimum Spanning Tree review · Heavy topics reattempt',eve:'Full DL + Transformers Revision from memory',cat:'AIML',note:'Reattempt any graph/tree problems you got wrong. Hard problems need multiple exposures.'},
+  {d:'2026-06-29',dsa:'DP FAANG Review',dsaSub:'Russian Doll Envelopes · Scramble String · Count Digit One · Strange Printer · Maximum Sum of 3 Non-Overlapping Subarrays · Hard DP reattempt',eve:'Full LLM + GenAI + RAG Revision',cat:'AIML',note:'Russian Doll Envelopes = 2D LIS. Sort by width ascending, height descending, then LIS on height.'},
+  {d:'2026-06-30',dsa:'Core CS Mock Day',dsaSub:'Solve 3 random medium-hard problems timed (90 min) · Reattempt any weak topics',eve:'OOP + OS Full Revision from memory',cat:'CS',note:'Mock conditions: no hints, no autocomplete. Write code as if in an interview room.'},
+  {d:'2026-07-01',dsa:'SQL Full Revision',dsaSub:'2nd Highest Salary · Nth Highest · Rank Scores · Department Top 3 · Trips Cancel Rate · Consecutive Numbers · Rising Temperature · Human Traffic Stadium',eve:'DBMS + Networks Full Revision from memory',cat:'CS',note:'SQL window functions (DENSE_RANK, LAG, LEAD) appear in 90% of JP Morgan, Oracle interviews.'},
+  {d:'2026-07-02',dsa:'Project Defense Prep',dsaSub:'Defend your project choices, design decisions, and technical tradeoffs',eve:'System Design Full Revision (URL Shortener, Feed, Cache)',cat:'CS',note:'Every tech choice in your resume needs a "Why this, not that" answer. Practice out loud.'},
+  {d:'2026-07-03',dsa:'FAANG Mock — Hard Problems',dsaSub:'Median Two Sorted Arrays · Largest Rectangle Histogram · N-Queens · Trapping Rain Water · Word Ladder II · 3 hard random problems timed',eve:'Weak topic identification + targeted revision',cat:'CS',note:'Timed mock: 3 hard problems, 90 minutes. Simulate the actual interview pressure.'},
+  {d:'2026-07-04',dsa:'Full DSA Weak Topics',dsaSub:'Reattempt every problem marked incorrect · Focus on DP Hard and Graph Hard · One full mock',eve:'Full AIML + Core CS rapid fire (5 mins per topic)',cat:'AIML',note:'Today is gap-filling day. No new problems. Only strengthen what\'s weak.'},
+  {d:'2026-07-05',dsa:'FINAL REVISION + HR Prep',dsaSub:'Read all patterns once · Answer interview questions on your projects · Write out your introduction · Prepare "Tell me about yourself"',eve:'HR Questions: Why this company? Strengths/Weaknesses? Situation-based answers',cat:'CS',note:'You are ready. The drive starts in 7 days. Trust the process. Placement is yours. 🔥'},
+];
+
+// ═══════════════════════════════════════════════════
+// DSA DATA — STRIVER + FAANG COMPLETE
+// F=true means FAANG-level hard
+// ═══════════════════════════════════════════════════
+const DSA=[
+{id:'arr',nm:'Arrays',ico:'📊',note:'Foundation — every pattern starts here',subs:[
+  {lb:'Two Pointer / Hashing',ps:[
+    {n:'Two Sum',d:'E',url:'https://leetcode.com/problems/two-sum/',dt:'May 16'},
+    {n:'Valid Palindrome',d:'E',url:'https://leetcode.com/problems/valid-palindrome/',dt:'May 16'},
+    {n:'Two Sum II — Sorted',d:'E',url:'https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/',dt:'May 16'},
+    {n:'Contains Duplicate',d:'E',url:'https://leetcode.com/problems/contains-duplicate/',dt:'May 16'},
+    {n:'Best Time to Buy & Sell Stock',d:'E',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',dt:'May 16'},
+    {n:'3Sum',d:'M',url:'https://leetcode.com/problems/3sum/',dt:'May 17'},
+    {n:'3Sum Closest',d:'M',url:'https://leetcode.com/problems/3sum-closest/',dt:'May 17'},
+    {n:'4Sum',d:'M',url:'https://leetcode.com/problems/4sum/',dt:'May 17'},
+    {n:'Container With Most Water',d:'M',url:'https://leetcode.com/problems/container-with-most-water/',dt:'May 17'},
+    {n:'Sort Colors — Dutch National Flag',d:'M',url:'https://leetcode.com/problems/sort-colors/',dt:'May 17'},
+    {n:'Group Anagrams',d:'M',url:'https://leetcode.com/problems/group-anagrams/',dt:'May 25'},
+    {n:'Longest Consecutive Sequence',d:'M',url:'https://leetcode.com/problems/longest-consecutive-sequence/',dt:'May 17'},
+    {n:'Trapping Rain Water',d:'H',url:'https://leetcode.com/problems/trapping-rain-water/',dt:'May 20',f:true},
+    {n:'4Sum II — Count Tuples',d:'M',url:'https://leetcode.com/problems/4sum-ii/',dt:'May 17',f:true},
+  ]},
+  {lb:'Prefix Sum & Kadane\'s',ps:[
+    {n:'Maximum Subarray — Kadane\'s',d:'M',url:'https://leetcode.com/problems/maximum-subarray/',dt:'May 18'},
+    {n:'Maximum Product Subarray',d:'M',url:'https://leetcode.com/problems/maximum-product-subarray/',dt:'May 18'},
+    {n:'Product of Array Except Self',d:'M',url:'https://leetcode.com/problems/product-of-array-except-self/',dt:'May 18'},
+    {n:'Maximum Sum Circular Subarray',d:'M',url:'https://leetcode.com/problems/maximum-sum-circular-subarray/',dt:'May 18'},
+    {n:'Subarray Sum Equals K',d:'M',url:'https://leetcode.com/problems/subarray-sum-equals-k/',dt:'May 19'},
+    {n:'Contiguous Array — Equal 0s & 1s',d:'M',url:'https://leetcode.com/problems/contiguous-array/',dt:'May 19'},
+    {n:'Count Subarrays K Distinct',d:'H',url:'https://leetcode.com/problems/subarrays-with-k-different-integers/',dt:'May 19',f:true},
+    {n:'Count of Range Sum',d:'H',url:'https://leetcode.com/problems/count-of-range-sum/',dt:'May 21',f:true},
+    {n:'Max Sum of 3 Non-Overlapping Subarrays',d:'H',url:'https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/',dt:'Jun 29',f:true},
+  ]},
+  {lb:'Intervals & Matrix',ps:[
+    {n:'Merge Intervals',d:'M',url:'https://leetcode.com/problems/merge-intervals/',dt:'May 19'},
+    {n:'Insert Interval',d:'M',url:'https://leetcode.com/problems/insert-interval/',dt:'May 19'},
+    {n:'Non-overlapping Intervals',d:'M',url:'https://leetcode.com/problems/non-overlapping-intervals/',dt:'May 19'},
+    {n:'Meeting Rooms II',d:'M',url:'https://leetcode.com/problems/meeting-rooms-ii/',dt:'May 19'},
+    {n:'Minimum Interval to Include Each Query',d:'H',url:'https://leetcode.com/problems/minimum-interval-to-include-each-query/',dt:'May 19',f:true},
+    {n:'Rotate Image',d:'M',url:'https://leetcode.com/problems/rotate-image/',dt:'May 20'},
+    {n:'Set Matrix Zeroes',d:'M',url:'https://leetcode.com/problems/set-matrix-zeroes/',dt:'May 20'},
+    {n:'Spiral Matrix',d:'M',url:'https://leetcode.com/problems/spiral-matrix/',dt:'May 20'},
+    {n:'Game of Life',d:'M',url:'https://leetcode.com/problems/game-of-life/',dt:'May 20'},
+    {n:'Maximum Points on a Line',d:'H',url:'https://leetcode.com/problems/max-points-on-a-line/',dt:'May 21',f:true},
+  ]},
+  {lb:'Math & FAANG Hard',ps:[
+    {n:'Next Permutation',d:'M',url:'https://leetcode.com/problems/next-permutation/',dt:'May 21'},
+    {n:'Majority Element — Boyer Moore',d:'E',url:'https://leetcode.com/problems/majority-element/',dt:'May 21'},
+    {n:'Majority Element II — N/3',d:'M',url:'https://leetcode.com/problems/majority-element-ii/',dt:'May 21'},
+    {n:'First Missing Positive',d:'H',url:'https://leetcode.com/problems/first-missing-positive/',dt:'May 21',f:true},
+    {n:'Count Inversions — Merge Sort',d:'M',url:'https://www.geeksforgeeks.org/counting-inversions/',dt:'May 21',gfg:true},
+    {n:'Reverse Pairs — LC 493',d:'H',url:'https://leetcode.com/problems/reverse-pairs/',dt:'May 21',f:true},
+    {n:'Find the Duplicate Number — Floyd\'s',d:'M',url:'https://leetcode.com/problems/find-the-duplicate-number/',dt:'May 30'},
+    {n:'Find All Duplicates in Array',d:'M',url:'https://leetcode.com/problems/find-all-duplicates-in-an-array/',dt:'Jul 1'},
+  ]},
+]},
+{id:'str',nm:'Strings',ico:'🔤',note:'Sliding window + String DP + KMP',subs:[
+  {lb:'Sliding Window',ps:[
+    {n:'Longest Substring Without Repeating',d:'M',url:'https://leetcode.com/problems/longest-substring-without-repeating-characters/',dt:'May 22'},
+    {n:'Longest Repeating Char Replacement',d:'M',url:'https://leetcode.com/problems/longest-repeating-character-replacement/',dt:'May 22'},
+    {n:'Minimum Window Substring',d:'H',url:'https://leetcode.com/problems/minimum-window-substring/',dt:'May 22',f:true},
+    {n:'Find All Anagrams in String',d:'M',url:'https://leetcode.com/problems/find-all-anagrams-in-a-string/',dt:'May 22'},
+    {n:'Permutation in String',d:'M',url:'https://leetcode.com/problems/permutation-in-string/',dt:'May 22'},
+    {n:'Substring with Concatenation of All Words',d:'H',url:'https://leetcode.com/problems/substring-with-concatenation-of-all-words/',dt:'May 23',f:true},
+    {n:'Minimum Size Subarray Sum',d:'M',url:'https://leetcode.com/problems/minimum-size-subarray-sum/',dt:'Jun 27'},
+    {n:'Max Consecutive Ones III',d:'M',url:'https://leetcode.com/problems/max-consecutive-ones-iii/',dt:'Jun 27'},
+  ]},
+  {lb:'Palindrome & String DP',ps:[
+    {n:'Longest Palindromic Substring',d:'M',url:'https://leetcode.com/problems/longest-palindromic-substring/',dt:'May 23'},
+    {n:'Palindromic Substrings Count',d:'M',url:'https://leetcode.com/problems/palindromic-substrings/',dt:'May 23'},
+    {n:'Longest Palindromic Subsequence',d:'M',url:'https://leetcode.com/problems/longest-palindromic-subsequence/',dt:'May 23'},
+    {n:'Min Insertions to Make Palindrome',d:'H',url:'https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/',dt:'May 24',f:true},
+    {n:'Wildcard Matching',d:'H',url:'https://leetcode.com/problems/wildcard-matching/',dt:'May 24',f:true},
+    {n:'Regular Expression Matching',d:'H',url:'https://leetcode.com/problems/regular-expression-matching/',dt:'May 24',f:true},
+    {n:'Edit Distance',d:'M',url:'https://leetcode.com/problems/edit-distance/',dt:'May 24'},
+    {n:'Scramble String',d:'H',url:'https://leetcode.com/problems/scramble-string/',dt:'Jun 23',f:true},
+  ]},
+  {lb:'Manipulation + KMP',ps:[
+    {n:'Valid Anagram',d:'E',url:'https://leetcode.com/problems/valid-anagram/',dt:'May 25'},
+    {n:'Reverse Words in a String',d:'M',url:'https://leetcode.com/problems/reverse-words-in-a-string/',dt:'May 25'},
+    {n:'String to Integer — atoi',d:'M',url:'https://leetcode.com/problems/string-to-integer-atoi/',dt:'May 25'},
+    {n:'Decode String k[encoded]',d:'M',url:'https://leetcode.com/problems/decode-string/',dt:'May 25'},
+    {n:'Basic Calculator',d:'H',url:'https://leetcode.com/problems/basic-calculator/',dt:'Jun 3',f:true},
+    {n:'Basic Calculator II',d:'M',url:'https://leetcode.com/problems/basic-calculator-ii/',dt:'May 25'},
+    {n:'KMP Pattern Matching',d:'M',url:'https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/',dt:'May 25',gfg:true},
+    {n:'Shortest Palindrome — KMP',d:'H',url:'https://leetcode.com/problems/shortest-palindrome/',dt:'May 23',f:true},
+    {n:'Valid Number',d:'H',url:'https://leetcode.com/problems/valid-number/',dt:'May 25',f:true},
+  ]},
+]},
+{id:'bs',nm:'Binary Search',ico:'🔍',note:'Classic + BS on Answer — two templates',subs:[
+  {lb:'Classic Binary Search',ps:[
+    {n:'Binary Search',d:'E',url:'https://leetcode.com/problems/binary-search/',dt:'May 26'},
+    {n:'First & Last Position in Sorted Array',d:'M',url:'https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/',dt:'May 26'},
+    {n:'Search in Rotated Sorted Array',d:'M',url:'https://leetcode.com/problems/search-in-rotated-sorted-array/',dt:'May 26'},
+    {n:'Search in Rotated — Duplicates',d:'M',url:'https://leetcode.com/problems/search-in-rotated-sorted-array-ii/',dt:'May 26'},
+    {n:'Find Minimum in Rotated Array',d:'M',url:'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/',dt:'May 26'},
+    {n:'Find Minimum Rotated — Duplicates',d:'H',url:'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/',dt:'May 27'},
+    {n:'Search a 2D Matrix',d:'M',url:'https://leetcode.com/problems/search-a-2d-matrix/',dt:'May 27'},
+    {n:'Search a 2D Matrix II',d:'M',url:'https://leetcode.com/problems/search-a-2d-matrix-ii/',dt:'May 27'},
+    {n:'Find Peak Element',d:'M',url:'https://leetcode.com/problems/find-peak-element/',dt:'May 27'},
+    {n:'Peak Index in Mountain Array',d:'M',url:'https://leetcode.com/problems/peak-index-in-a-mountain-array/',dt:'May 27'},
+    {n:'Median of Two Sorted Arrays',d:'H',url:'https://leetcode.com/problems/median-of-two-sorted-arrays/',dt:'May 28',f:true},
+    {n:'Kth Missing Positive Number',d:'E',url:'https://leetcode.com/problems/kth-missing-positive-number/',dt:'May 29'},
+    {n:'Sqrt(x) — Newton\'s Method',d:'E',url:'https://leetcode.com/problems/sqrtx/',dt:'May 29'},
+  ]},
+  {lb:'Binary Search on Answer',ps:[
+    {n:'Koko Eating Bananas',d:'M',url:'https://leetcode.com/problems/koko-eating-bananas/',dt:'May 28'},
+    {n:'Capacity to Ship Packages in D Days',d:'M',url:'https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/',dt:'May 28'},
+    {n:'Minimum Days to Make M Bouquets',d:'M',url:'https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/',dt:'May 28'},
+    {n:'Find Smallest Divisor Given Threshold',d:'M',url:'https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/',dt:'May 28'},
+    {n:'Split Array Largest Sum',d:'H',url:'https://leetcode.com/problems/split-array-largest-sum/',dt:'May 28',f:true},
+    {n:'Aggressive Cows',d:'M',url:'https://www.geeksforgeeks.org/aggressive-cows/',dt:'May 29',gfg:true},
+    {n:'Book Allocation Problem',d:'M',url:'https://www.geeksforgeeks.org/allocate-minimum-number-pages/',dt:'May 29',gfg:true},
+    {n:'Painter\'s Partition Problem',d:'M',url:'https://www.geeksforgeeks.org/painters-partition-problem/',dt:'May 29',gfg:true},
+    {n:'Minimize Max Distance to Gas Station',d:'H',url:'https://www.geeksforgeeks.org/minimize-the-maximum-distance-between-adjacent-points/',dt:'May 29',gfg:true,f:true},
+  ]},
+]},
+{id:'ll',nm:'Linked List',ico:'🔗',note:'Fast/Slow pointer + Reversal + Design',subs:[
+  {lb:'Fast/Slow Pointer',ps:[
+    {n:'Middle of Linked List',d:'E',url:'https://leetcode.com/problems/middle-of-the-linked-list/',dt:'May 30'},
+    {n:'Linked List Cycle — Detect',d:'E',url:'https://leetcode.com/problems/linked-list-cycle/',dt:'May 30'},
+    {n:'Linked List Cycle II — Find Start',d:'M',url:'https://leetcode.com/problems/linked-list-cycle-ii/',dt:'May 30'},
+    {n:'Happy Number',d:'E',url:'https://leetcode.com/problems/happy-number/',dt:'May 30'},
+    {n:'Palindrome Linked List',d:'E',url:'https://leetcode.com/problems/palindrome-linked-list/',dt:'May 30'},
+    {n:'Find the Duplicate Number — Floyd\'s',d:'M',url:'https://leetcode.com/problems/find-the-duplicate-number/',dt:'May 30'},
+  ]},
+  {lb:'Reversal',ps:[
+    {n:'Reverse Linked List',d:'E',url:'https://leetcode.com/problems/reverse-linked-list/',dt:'May 31'},
+    {n:'Reverse Linked List II — Sub-range',d:'M',url:'https://leetcode.com/problems/reverse-linked-list-ii/',dt:'May 31'},
+    {n:'Reverse Nodes in k-Group',d:'H',url:'https://leetcode.com/problems/reverse-nodes-in-k-group/',dt:'May 31',f:true},
+    {n:'Reorder List',d:'M',url:'https://leetcode.com/problems/reorder-list/',dt:'May 31'},
+    {n:'Swap Nodes in Pairs',d:'M',url:'https://leetcode.com/problems/swap-nodes-in-pairs/',dt:'May 31'},
+  ]},
+  {lb:'Manipulation & Design',ps:[
+    {n:'Merge Two Sorted Lists',d:'E',url:'https://leetcode.com/problems/merge-two-sorted-lists/',dt:'Jun 1'},
+    {n:'Remove Nth Node From End',d:'M',url:'https://leetcode.com/problems/remove-nth-node-from-end-of-list/',dt:'Jun 1'},
+    {n:'Remove Duplicates from Sorted List II',d:'M',url:'https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/',dt:'Jun 1'},
+    {n:'Rotate List',d:'M',url:'https://leetcode.com/problems/rotate-list/',dt:'Jun 1'},
+    {n:'Add Two Numbers',d:'M',url:'https://leetcode.com/problems/add-two-numbers/',dt:'Jun 1'},
+    {n:'Add Two Numbers II',d:'M',url:'https://leetcode.com/problems/add-two-numbers-ii/',dt:'Jun 1'},
+    {n:'Sort List — Merge Sort on LL',d:'M',url:'https://leetcode.com/problems/sort-list/',dt:'Jun 1'},
+    {n:'Copy List with Random Pointer',d:'M',url:'https://leetcode.com/problems/copy-list-with-random-pointer/',dt:'Jun 1'},
+    {n:'LRU Cache',d:'M',url:'https://leetcode.com/problems/lru-cache/',dt:'Jun 2',f:true},
+    {n:'LFU Cache',d:'H',url:'https://leetcode.com/problems/lfu-cache/',dt:'Jun 2',f:true},
+    {n:'Flatten Multilevel Doubly Linked List',d:'M',url:'https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/',dt:'Jun 2'},
+    {n:'Merge K Sorted Lists',d:'H',url:'https://leetcode.com/problems/merge-k-sorted-lists/',dt:'Jun 2',f:true},
+  ]},
+]},
+{id:'stk',nm:'Stack & Queue',ico:'📚',note:'Monotonic Stack — the crown jewel pattern',subs:[
+  {lb:'Stack Basics',ps:[
+    {n:'Valid Parentheses',d:'E',url:'https://leetcode.com/problems/valid-parentheses/',dt:'Jun 3'},
+    {n:'Min Stack',d:'M',url:'https://leetcode.com/problems/min-stack/',dt:'Jun 3'},
+    {n:'Evaluate Reverse Polish Notation',d:'M',url:'https://leetcode.com/problems/evaluate-reverse-polish-notation/',dt:'Jun 3'},
+    {n:'Decode String',d:'M',url:'https://leetcode.com/problems/decode-string/',dt:'Jun 3'},
+    {n:'Asteroid Collision',d:'M',url:'https://leetcode.com/problems/asteroid-collision/',dt:'Jun 3'},
+    {n:'Implement Queue Using Stacks',d:'E',url:'https://leetcode.com/problems/implement-queue-using-stacks/',dt:'Jun 3'},
+    {n:'Basic Calculator',d:'H',url:'https://leetcode.com/problems/basic-calculator/',dt:'Jun 3',f:true},
+    {n:'Basic Calculator II',d:'M',url:'https://leetcode.com/problems/basic-calculator-ii/',dt:'Jun 3'},
+  ]},
+  {lb:'Monotonic Stack',ps:[
+    {n:'Daily Temperatures',d:'M',url:'https://leetcode.com/problems/daily-temperatures/',dt:'Jun 4'},
+    {n:'Next Greater Element I',d:'E',url:'https://leetcode.com/problems/next-greater-element-i/',dt:'Jun 4'},
+    {n:'Next Greater Element II — Circular',d:'M',url:'https://leetcode.com/problems/next-greater-element-ii/',dt:'Jun 4'},
+    {n:'Next Smaller Element',d:'M',url:'https://www.geeksforgeeks.org/next-smaller-element/',dt:'Jun 4',gfg:true},
+    {n:'Previous Greater Element',d:'M',url:'https://www.geeksforgeeks.org/previous-greater-element/',dt:'Jun 4',gfg:true},
+    {n:'Largest Rectangle in Histogram',d:'H',url:'https://leetcode.com/problems/largest-rectangle-in-histogram/',dt:'Jun 5',f:true},
+    {n:'Maximal Rectangle in Binary Matrix',d:'H',url:'https://leetcode.com/problems/maximal-rectangle/',dt:'Jun 5',f:true},
+    {n:'Sliding Window Maximum',d:'H',url:'https://leetcode.com/problems/sliding-window-maximum/',dt:'Jun 5',f:true},
+    {n:'Car Fleet',d:'M',url:'https://leetcode.com/problems/car-fleet/',dt:'Jun 5'},
+    {n:'132 Pattern',d:'M',url:'https://leetcode.com/problems/132-pattern/',dt:'Jun 5'},
+    {n:'Sum of Subarray Minimums',d:'M',url:'https://leetcode.com/problems/sum-of-subarray-minimums/',dt:'Jun 5',f:true},
+    {n:'Stock Span Problem',d:'M',url:'https://www.geeksforgeeks.org/the-stock-span-problem/',dt:'Jun 4',gfg:true},
+  ]},
+]},
+{id:'tree',nm:'Trees — BT / BST / Trie',ico:'🌳',note:'DFS recursion + BFS levels — the two frameworks',subs:[
+  {lb:'DFS — Basics & Path',ps:[
+    {n:'Invert Binary Tree',d:'E',url:'https://leetcode.com/problems/invert-binary-tree/',dt:'Jun 6'},
+    {n:'Maximum Depth of Binary Tree',d:'E',url:'https://leetcode.com/problems/maximum-depth-of-binary-tree/',dt:'Jun 6'},
+    {n:'Diameter of Binary Tree',d:'E',url:'https://leetcode.com/problems/diameter-of-binary-tree/',dt:'Jun 6'},
+    {n:'Balanced Binary Tree',d:'E',url:'https://leetcode.com/problems/balanced-binary-tree/',dt:'Jun 6'},
+    {n:'Same Tree',d:'E',url:'https://leetcode.com/problems/same-tree/',dt:'Jun 6'},
+    {n:'Subtree of Another Tree',d:'E',url:'https://leetcode.com/problems/subtree-of-another-tree/',dt:'Jun 6'},
+    {n:'Symmetric Tree',d:'E',url:'https://leetcode.com/problems/symmetric-tree/',dt:'Jun 6'},
+    {n:'Path Sum',d:'E',url:'https://leetcode.com/problems/path-sum/',dt:'Jun 6'},
+    {n:'Path Sum II — All Paths',d:'M',url:'https://leetcode.com/problems/path-sum-ii/',dt:'Jun 6'},
+    {n:'Path Sum III — Any Subpath',d:'M',url:'https://leetcode.com/problems/path-sum-iii/',dt:'Jun 6'},
+    {n:'Binary Tree Maximum Path Sum',d:'H',url:'https://leetcode.com/problems/binary-tree-maximum-path-sum/',dt:'Jun 8',f:true},
+    {n:'Maximum Width of Binary Tree',d:'M',url:'https://leetcode.com/problems/maximum-width-of-binary-tree/',dt:'Jun 9'},
+  ]},
+  {lb:'BFS Level Order',ps:[
+    {n:'Level Order Traversal',d:'M',url:'https://leetcode.com/problems/binary-tree-level-order-traversal/',dt:'Jun 7'},
+    {n:'Level Order II — Bottom Up',d:'M',url:'https://leetcode.com/problems/binary-tree-level-order-traversal-ii/',dt:'Jun 7'},
+    {n:'Binary Tree Right Side View',d:'M',url:'https://leetcode.com/problems/binary-tree-right-side-view/',dt:'Jun 7'},
+    {n:'Zigzag Level Order Traversal',d:'M',url:'https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/',dt:'Jun 7'},
+    {n:'Average of Levels in Binary Tree',d:'E',url:'https://leetcode.com/problems/average-of-levels-in-binary-tree/',dt:'Jun 7'},
+  ]},
+  {lb:'BST',ps:[
+    {n:'Validate Binary Search Tree',d:'M',url:'https://leetcode.com/problems/validate-binary-search-tree/',dt:'Jun 7'},
+    {n:'Kth Smallest Element in BST',d:'M',url:'https://leetcode.com/problems/kth-smallest-element-in-a-bst/',dt:'Jun 7'},
+    {n:'LCA of BST',d:'M',url:'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/',dt:'Jun 7'},
+    {n:'LCA of Binary Tree',d:'M',url:'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/',dt:'Jun 7'},
+    {n:'Insert into BST',d:'M',url:'https://leetcode.com/problems/insert-into-a-binary-search-tree/',dt:'Jun 7'},
+    {n:'Delete Node in BST',d:'M',url:'https://leetcode.com/problems/delete-node-in-a-bst/',dt:'Jun 7'},
+    {n:'Convert Sorted Array to BST',d:'E',url:'https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/',dt:'Jun 7'},
+    {n:'Recover Binary Search Tree',d:'M',url:'https://leetcode.com/problems/recover-binary-search-tree/',dt:'Jun 7',f:true},
+  ]},
+  {lb:'Advanced Trees + Tree DP',ps:[
+    {n:'Construct BT from Preorder+Inorder',d:'M',url:'https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/',dt:'Jun 8'},
+    {n:'Construct BT from Postorder+Inorder',d:'M',url:'https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/',dt:'Jun 8'},
+    {n:'Serialize and Deserialize Binary Tree',d:'H',url:'https://leetcode.com/problems/serialize-and-deserialize-binary-tree/',dt:'Jun 8',f:true},
+    {n:'Flatten BT to Linked List',d:'M',url:'https://leetcode.com/problems/flatten-binary-tree-to-linked-list/',dt:'Jun 8'},
+    {n:'Vertical Order Traversal',d:'H',url:'https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/',dt:'Jun 8',f:true},
+    {n:'Binary Tree Cameras',d:'H',url:'https://leetcode.com/problems/binary-tree-cameras/',dt:'Jun 9',f:true},
+    {n:'House Robber III — Tree DP',d:'M',url:'https://leetcode.com/problems/house-robber-iii/',dt:'Jun 9'},
+    {n:'Count Good Nodes in Binary Tree',d:'M',url:'https://leetcode.com/problems/count-good-nodes-in-binary-tree/',dt:'Jun 9'},
+    {n:'Morris Inorder Traversal O(1)',d:'H',url:'https://www.geeksforgeeks.org/inorder-tree-traversal-without-recursion-and-without-stack/',dt:'Jun 9',gfg:true,f:true},
+  ]},
+  {lb:'Trie',ps:[
+    {n:'Implement Trie — Prefix Tree',d:'M',url:'https://leetcode.com/problems/implement-trie-prefix-tree/',dt:'Jun 10'},
+    {n:'Design Add and Search Words',d:'M',url:'https://leetcode.com/problems/design-add-and-search-words-data-structure/',dt:'Jun 10'},
+    {n:'Word Search II — Trie+Backtracking',d:'H',url:'https://leetcode.com/problems/word-search-ii/',dt:'Jun 10',f:true},
+    {n:'Longest Word in Dictionary',d:'M',url:'https://leetcode.com/problems/longest-word-in-dictionary/',dt:'Jun 10'},
+    {n:'Replace Words with Root',d:'M',url:'https://leetcode.com/problems/replace-words/',dt:'Jun 10'},
+    {n:'Maximum XOR of Two Numbers — Trie',d:'M',url:'https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/',dt:'Jun 10',f:true},
+  ]},
+]},
+{id:'grph',nm:'Graphs',ico:'🕸️',note:'5 templates: BFS grid, DFS cycle, Topo, Union-Find, Dijkstra',subs:[
+  {lb:'BFS / DFS on Grid',ps:[
+    {n:'Number of Islands',d:'M',url:'https://leetcode.com/problems/number-of-islands/',dt:'Jun 11'},
+    {n:'Max Area of Island',d:'M',url:'https://leetcode.com/problems/max-area-of-island/',dt:'Jun 11'},
+    {n:'Flood Fill',d:'E',url:'https://leetcode.com/problems/flood-fill/',dt:'Jun 11'},
+    {n:'Surrounded Regions',d:'M',url:'https://leetcode.com/problems/surrounded-regions/',dt:'Jun 11'},
+    {n:'Pacific Atlantic Water Flow',d:'M',url:'https://leetcode.com/problems/pacific-atlantic-water-flow/',dt:'Jun 11'},
+    {n:'Rotting Oranges',d:'M',url:'https://leetcode.com/problems/rotting-oranges/',dt:'Jun 11'},
+    {n:'01 Matrix — Distance',d:'M',url:'https://leetcode.com/problems/01-matrix/',dt:'Jun 11'},
+    {n:'Shortest Path in Binary Matrix',d:'M',url:'https://leetcode.com/problems/shortest-path-in-binary-matrix/',dt:'Jun 12'},
+    {n:'Word Ladder',d:'H',url:'https://leetcode.com/problems/word-ladder/',dt:'Jun 12',f:true},
+    {n:'Word Ladder II — All Paths',d:'H',url:'https://leetcode.com/problems/word-ladder-ii/',dt:'Jun 12',f:true},
+    {n:'Bus Routes — Shortest Path',d:'H',url:'https://leetcode.com/problems/bus-routes/',dt:'Jun 16',f:true},
+  ]},
+  {lb:'General Graph BFS/DFS',ps:[
+    {n:'Clone Graph',d:'M',url:'https://leetcode.com/problems/clone-graph/',dt:'Jun 12'},
+    {n:'Number of Provinces',d:'M',url:'https://leetcode.com/problems/number-of-provinces/',dt:'Jun 12'},
+    {n:'Graph Valid Tree',d:'M',url:'https://leetcode.com/problems/graph-valid-tree/',dt:'Jun 12'},
+    {n:'Number of Connected Components',d:'M',url:'https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/',dt:'Jun 12'},
+    {n:'Detect Cycle in Directed Graph',d:'M',url:'https://www.geeksforgeeks.org/detect-cycle-in-a-graph/',dt:'Jun 12',gfg:true},
+    {n:'Detect Cycle in Undirected Graph',d:'M',url:'https://www.geeksforgeeks.org/detect-cycle-undirected-graph/',dt:'Jun 12',gfg:true},
+    {n:'Is Graph Bipartite',d:'M',url:'https://leetcode.com/problems/is-graph-bipartite/',dt:'Jun 12'},
+  ]},
+  {lb:'Topological Sort',ps:[
+    {n:'Course Schedule I',d:'M',url:'https://leetcode.com/problems/course-schedule/',dt:'Jun 13'},
+    {n:'Course Schedule II',d:'M',url:'https://leetcode.com/problems/course-schedule-ii/',dt:'Jun 13'},
+    {n:'Alien Dictionary',d:'H',url:'https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/',dt:'Jun 13',gfg:true,f:true},
+    {n:'Find Eventual Safe States',d:'M',url:'https://leetcode.com/problems/find-eventual-safe-states/',dt:'Jun 13'},
+    {n:'Sequence Reconstruction',d:'M',url:'https://leetcode.com/problems/sequence-reconstruction/',dt:'Jun 13'},
+  ]},
+  {lb:'Union Find (DSU)',ps:[
+    {n:'Accounts Merge',d:'M',url:'https://leetcode.com/problems/accounts-merge/',dt:'Jun 14'},
+    {n:'Redundant Connection',d:'M',url:'https://leetcode.com/problems/redundant-connection/',dt:'Jun 14'},
+    {n:'Network Connected — Operations',d:'M',url:'https://leetcode.com/problems/number-of-operations-to-make-network-connected/',dt:'Jun 14'},
+    {n:'Satisfiability of Equality Equations',d:'M',url:'https://leetcode.com/problems/satisfiability-of-equality-equations/',dt:'Jun 14'},
+    {n:'Making a Large Island',d:'H',url:'https://leetcode.com/problems/making-a-large-island/',dt:'Jun 14',f:true},
+  ]},
+  {lb:'FAANG Hard Graph',ps:[
+    {n:'Critical Connections — Tarjan\'s Bridges',d:'H',url:'https://leetcode.com/problems/critical-connections-in-a-network/',dt:'Jun 14',f:true},
+    {n:'Articulation Points',d:'H',url:'https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/',dt:'Jun 14',gfg:true,f:true},
+    {n:'Strongly Connected Components — Kosaraju\'s',d:'H',url:'https://www.geeksforgeeks.org/strongly-connected-components/',dt:'Jun 16',gfg:true,f:true},
+    {n:'Eulerian Path / Circuit — Hierholzer\'s',d:'H',url:'https://www.geeksforgeeks.org/hierholzers-algorithm-directed-graph/',dt:'Jun 16',gfg:true,f:true},
+  ]},
+  {lb:'Shortest Path / MST',ps:[
+    {n:'Network Delay Time — Dijkstra',d:'M',url:'https://leetcode.com/problems/network-delay-time/',dt:'Jun 15'},
+    {n:'Cheapest Flights K Stops — Bellman-Ford',d:'M',url:'https://leetcode.com/problems/cheapest-flights-within-k-stops/',dt:'Jun 15'},
+    {n:'Path With Minimum Effort',d:'M',url:'https://leetcode.com/problems/path-with-minimum-effort/',dt:'Jun 15'},
+    {n:'Swim in Rising Water — Dijkstra',d:'H',url:'https://leetcode.com/problems/swim-in-rising-water/',dt:'Jun 15',f:true},
+    {n:'Min Cost to Connect All Points — Prim\'s',d:'M',url:'https://leetcode.com/problems/min-cost-to-connect-all-points/',dt:'Jun 15'},
+    {n:'Kruskal\'s MST Algorithm',d:'M',url:'https://www.geeksforgeeks.org/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/',dt:'Jun 15',gfg:true},
+    {n:'Floyd-Warshall All Pairs Shortest Path',d:'M',url:'https://www.geeksforgeeks.org/floyd-warshall-algorithm-dp-16/',dt:'Jun 15',gfg:true},
+  ]},
+]},
+{id:'heap',nm:'Heap / Priority Queue',ico:'🏔️',note:'Top-K + Two Heaps + K-way Merge',subs:[
+  {lb:'Top-K Pattern',ps:[
+    {n:'Kth Largest Element in Array',d:'M',url:'https://leetcode.com/problems/kth-largest-element-in-an-array/',dt:'Jun 17'},
+    {n:'K Closest Points to Origin',d:'M',url:'https://leetcode.com/problems/k-closest-points-to-origin/',dt:'Jun 17'},
+    {n:'Top K Frequent Elements',d:'M',url:'https://leetcode.com/problems/top-k-frequent-elements/',dt:'Jun 17'},
+    {n:'Top K Frequent Words',d:'M',url:'https://leetcode.com/problems/top-k-frequent-words/',dt:'Jun 17'},
+    {n:'Kth Largest in a Stream',d:'E',url:'https://leetcode.com/problems/kth-largest-element-in-a-stream/',dt:'Jun 17'},
+    {n:'K Pairs with Smallest Sums',d:'M',url:'https://leetcode.com/problems/find-k-pairs-with-smallest-sums/',dt:'Jun 17'},
+    {n:'Smallest Range Covering K Lists',d:'H',url:'https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/',dt:'Jun 17',f:true},
+  ]},
+  {lb:'Two Heaps + Scheduling',ps:[
+    {n:'Find Median from Data Stream',d:'H',url:'https://leetcode.com/problems/find-median-from-data-stream/',dt:'Jun 17',f:true},
+    {n:'Sliding Window Median',d:'H',url:'https://leetcode.com/problems/sliding-window-median/',dt:'Jun 17',f:true},
+    {n:'Task Scheduler',d:'M',url:'https://leetcode.com/problems/task-scheduler/',dt:'Jun 17'},
+    {n:'Reorganize String — No Adjacent Same',d:'M',url:'https://leetcode.com/problems/reorganize-string/',dt:'Jun 17'},
+    {n:'Last Stone Weight',d:'E',url:'https://leetcode.com/problems/last-stone-weight/',dt:'Jun 17'},
+    {n:'Merge K Sorted Lists',d:'H',url:'https://leetcode.com/problems/merge-k-sorted-lists/',dt:'Jun 2',f:true},
+    {n:'Ugly Number II',d:'M',url:'https://leetcode.com/problems/ugly-number-ii/',dt:'Jun 17'},
+    {n:'IPO — Maximize Capital',d:'H',url:'https://leetcode.com/problems/ipo/',dt:'Jun 17',f:true},
+    {n:'Single Threaded CPU',d:'M',url:'https://leetcode.com/problems/single-threaded-cpu/',dt:'Jun 17'},
+  ]},
+]},
+{id:'bt',nm:'Backtracking',ico:'🔄',note:'Choose → Recurse → Unchoose — always this 3-step',subs:[
+  {lb:'Subsets & Combinations',ps:[
+    {n:'Subsets',d:'M',url:'https://leetcode.com/problems/subsets/',dt:'Jun 18'},
+    {n:'Subsets II — Duplicates',d:'M',url:'https://leetcode.com/problems/subsets-ii/',dt:'Jun 18'},
+    {n:'Combination Sum',d:'M',url:'https://leetcode.com/problems/combination-sum/',dt:'Jun 18'},
+    {n:'Combination Sum II',d:'M',url:'https://leetcode.com/problems/combination-sum-ii/',dt:'Jun 18'},
+    {n:'Combination Sum III',d:'M',url:'https://leetcode.com/problems/combination-sum-iii/',dt:'Jun 18'},
+    {n:'Combinations',d:'M',url:'https://leetcode.com/problems/combinations/',dt:'Jun 18'},
+  ]},
+  {lb:'Permutations',ps:[
+    {n:'Permutations',d:'M',url:'https://leetcode.com/problems/permutations/',dt:'Jun 18'},
+    {n:'Permutations II — Duplicates',d:'M',url:'https://leetcode.com/problems/permutations-ii/',dt:'Jun 18'},
+    {n:'Letter Combinations Phone Number',d:'M',url:'https://leetcode.com/problems/letter-combinations-of-a-phone-number/',dt:'Jun 18'},
+    {n:'Generate Parentheses',d:'M',url:'https://leetcode.com/problems/generate-parentheses/',dt:'Jun 18'},
+    {n:'Word Search',d:'M',url:'https://leetcode.com/problems/word-search/',dt:'Jun 18'},
+    {n:'Palindrome Partitioning',d:'M',url:'https://leetcode.com/problems/palindrome-partitioning/',dt:'Jun 18'},
+  ]},
+  {lb:'Hard Backtracking — FAANG',ps:[
+    {n:'N-Queens',d:'H',url:'https://leetcode.com/problems/n-queens/',dt:'Jun 19',f:true},
+    {n:'N-Queens II — Count Solutions',d:'H',url:'https://leetcode.com/problems/n-queens-ii/',dt:'Jun 19',f:true},
+    {n:'Sudoku Solver',d:'H',url:'https://leetcode.com/problems/sudoku-solver/',dt:'Jun 19',f:true},
+    {n:'Rat in a Maze',d:'M',url:'https://www.geeksforgeeks.org/rat-in-a-maze-problem-when-movement-in-all-possible-directions-is-allowed/',dt:'Jun 19',gfg:true},
+    {n:'Expression Add Operators',d:'H',url:'https://leetcode.com/problems/expression-add-operators/',dt:'Jun 19',f:true},
+    {n:'Word Search II — Trie',d:'H',url:'https://leetcode.com/problems/word-search-ii/',dt:'Jun 10',f:true},
+  ]},
+]},
+{id:'dp',nm:'Dynamic Programming',ico:'⚡',note:'State → Transition → Base Case. DE Shaw primary filter.',subs:[
+  {lb:'1D DP — Linear State',ps:[
+    {n:'Climbing Stairs',d:'E',url:'https://leetcode.com/problems/climbing-stairs/',dt:'Jun 20'},
+    {n:'House Robber',d:'M',url:'https://leetcode.com/problems/house-robber/',dt:'Jun 20'},
+    {n:'House Robber II — Circular',d:'M',url:'https://leetcode.com/problems/house-robber-ii/',dt:'Jun 20'},
+    {n:'Decode Ways',d:'M',url:'https://leetcode.com/problems/decode-ways/',dt:'Jun 20'},
+    {n:'Decode Ways II',d:'H',url:'https://leetcode.com/problems/decode-ways-ii/',dt:'Jun 20',f:true},
+    {n:'Jump Game',d:'M',url:'https://leetcode.com/problems/jump-game/',dt:'Jun 20'},
+    {n:'Jump Game II — Minimum Jumps',d:'M',url:'https://leetcode.com/problems/jump-game-ii/',dt:'Jun 20'},
+    {n:'Word Break',d:'M',url:'https://leetcode.com/problems/word-break/',dt:'Jun 20'},
+    {n:'Word Break II — All Sentences',d:'H',url:'https://leetcode.com/problems/word-break-ii/',dt:'Jun 20',f:true},
+    {n:'Count Digit One',d:'H',url:'https://leetcode.com/problems/number-of-digit-one/',dt:'Jun 29',f:true},
+    {n:'Strange Printer',d:'H',url:'https://leetcode.com/problems/strange-printer/',dt:'Jun 29',f:true},
+  ]},
+  {lb:'Knapsack — 0/1 + Unbounded',ps:[
+    {n:'0/1 Knapsack Problem',d:'M',url:'https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/',dt:'Jun 20',gfg:true},
+    {n:'Partition Equal Subset Sum',d:'M',url:'https://leetcode.com/problems/partition-equal-subset-sum/',dt:'Jun 20'},
+    {n:'Target Sum',d:'M',url:'https://leetcode.com/problems/target-sum/',dt:'Jun 20'},
+    {n:'Last Stone Weight II',d:'M',url:'https://leetcode.com/problems/last-stone-weight-ii/',dt:'Jun 20'},
+    {n:'Count Subset Sum',d:'M',url:'https://www.geeksforgeeks.org/count-of-subsets-with-sum-equal-to-x/',dt:'Jun 20',gfg:true},
+    {n:'Coin Change — Minimum',d:'M',url:'https://leetcode.com/problems/coin-change/',dt:'Jun 20'},
+    {n:'Coin Change II — Count Ways',d:'M',url:'https://leetcode.com/problems/coin-change-ii/',dt:'Jun 20'},
+    {n:'Perfect Squares',d:'M',url:'https://leetcode.com/problems/perfect-squares/',dt:'Jun 20'},
+    {n:'Combination Sum IV — Count',d:'M',url:'https://leetcode.com/problems/combination-sum-iv/',dt:'Jun 20'},
+    {n:'Rod Cutting Problem',d:'M',url:'https://www.geeksforgeeks.org/cutting-a-rod-dp-13/',dt:'Jun 20',gfg:true},
+  ]},
+  {lb:'LCS / LIS — Subsequences',ps:[
+    {n:'Longest Increasing Subsequence',d:'M',url:'https://leetcode.com/problems/longest-increasing-subsequence/',dt:'Jun 21'},
+    {n:'LIS — O(n log n) — Patience Sort',d:'M',url:'https://www.geeksforgeeks.org/longest-monotonically-increasing-subsequence-size-n-log-n/',dt:'Jun 21',gfg:true},
+    {n:'Russian Doll Envelopes — 2D LIS',d:'H',url:'https://leetcode.com/problems/russian-doll-envelopes/',dt:'Jun 29',f:true},
+    {n:'Longest Common Subsequence',d:'M',url:'https://leetcode.com/problems/longest-common-subsequence/',dt:'Jun 21'},
+    {n:'Longest Common Substring',d:'M',url:'https://www.geeksforgeeks.org/longest-common-substring-dp-29/',dt:'Jun 21',gfg:true},
+    {n:'Edit Distance',d:'M',url:'https://leetcode.com/problems/edit-distance/',dt:'Jun 21'},
+    {n:'Delete Operation for Two Strings',d:'M',url:'https://leetcode.com/problems/delete-operation-for-two-strings/',dt:'Jun 21'},
+    {n:'Shortest Common Supersequence',d:'H',url:'https://leetcode.com/problems/shortest-common-supersequence/',dt:'Jun 21',f:true},
+    {n:'Distinct Subsequences',d:'H',url:'https://leetcode.com/problems/distinct-subsequences/',dt:'Jun 21',f:true},
+    {n:'Interleaving String',d:'M',url:'https://leetcode.com/problems/interleaving-string/',dt:'Jun 21'},
+    {n:'Longest Bitonic Subsequence',d:'M',url:'https://www.geeksforgeeks.org/longest-bitonic-subsequence-dp-15/',dt:'Jun 21',gfg:true},
+    {n:'Maximum Sum Increasing Subsequence',d:'M',url:'https://www.geeksforgeeks.org/maximum-sum-increasing-subsequence-dp-14/',dt:'Jun 21',gfg:true},
+  ]},
+  {lb:'Grid DP',ps:[
+    {n:'Unique Paths',d:'M',url:'https://leetcode.com/problems/unique-paths/',dt:'Jun 22'},
+    {n:'Unique Paths II — Obstacles',d:'M',url:'https://leetcode.com/problems/unique-paths-ii/',dt:'Jun 22'},
+    {n:'Minimum Path Sum',d:'M',url:'https://leetcode.com/problems/minimum-path-sum/',dt:'Jun 22'},
+    {n:'Triangle — Minimum Path',d:'M',url:'https://leetcode.com/problems/triangle/',dt:'Jun 22'},
+    {n:'Dungeon Game',d:'H',url:'https://leetcode.com/problems/dungeon-game/',dt:'Jun 22',f:true},
+    {n:'Cherry Pickup II — Two Robots',d:'H',url:'https://leetcode.com/problems/cherry-pickup-ii/',dt:'Jun 22',f:true},
+    {n:'Maximal Square',d:'M',url:'https://leetcode.com/problems/maximal-square/',dt:'Jun 22'},
+  ]},
+  {lb:'Interval DP',ps:[
+    {n:'Burst Balloons',d:'H',url:'https://leetcode.com/problems/burst-balloons/',dt:'Jun 22',f:true},
+    {n:'Matrix Chain Multiplication',d:'H',url:'https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/',dt:'Jun 22',gfg:true,f:true},
+    {n:'Palindrome Partitioning II — Min Cuts',d:'H',url:'https://leetcode.com/problems/palindrome-partitioning-ii/',dt:'Jun 22',f:true},
+    {n:'Strange Printer',d:'H',url:'https://leetcode.com/problems/strange-printer/',dt:'Jun 29',f:true},
+    {n:'Minimum Cost to Cut a Stick',d:'H',url:'https://leetcode.com/problems/minimum-cost-to-cut-a-stick/',dt:'Jun 22',f:true},
+  ]},
+  {lb:'Stock Problems — State Machine',ps:[
+    {n:'Stock I — One Transaction',d:'E',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',dt:'Jun 23'},
+    {n:'Stock II — Unlimited Transactions',d:'M',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/',dt:'Jun 23'},
+    {n:'Stock III — At Most 2 Transactions',d:'H',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/',dt:'Jun 23',f:true},
+    {n:'Stock IV — At Most K Transactions',d:'H',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/',dt:'Jun 23',f:true},
+    {n:'Stock with Cooldown',d:'M',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/',dt:'Jun 23'},
+    {n:'Stock with Transaction Fee',d:'M',url:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/',dt:'Jun 23'},
+  ]},
+  {lb:'Bitmask DP — FAANG',ps:[
+    {n:'Partition to K Equal Sum Subsets',d:'M',url:'https://leetcode.com/problems/partition-to-k-equal-sum-subsets/',dt:'Jun 23'},
+    {n:'Travelling Salesman Problem',d:'H',url:'https://www.geeksforgeeks.org/travelling-salesman-problem-using-dynamic-programming/',dt:'Jun 23',gfg:true,f:true},
+    {n:'Minimum XOR Sum of Two Arrays',d:'H',url:'https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/',dt:'Jun 23',f:true},
+    {n:'Scramble String',d:'H',url:'https://leetcode.com/problems/scramble-string/',dt:'Jun 23',f:true},
+  ]},
+]},
+{id:'grd',nm:'Greedy + Bit + Math + Cyclic Sort',ico:'💡',note:'Greedy: local optimal = global optimal. Always verify.',subs:[
+  {lb:'Greedy',ps:[
+    {n:'Gas Station',d:'M',url:'https://leetcode.com/problems/gas-station/',dt:'Jun 24'},
+    {n:'Partition Labels',d:'M',url:'https://leetcode.com/problems/partition-labels/',dt:'Jun 24'},
+    {n:'Valid Parenthesis String',d:'M',url:'https://leetcode.com/problems/valid-parenthesis-string/',dt:'Jun 24'},
+    {n:'Non-overlapping Intervals',d:'M',url:'https://leetcode.com/problems/non-overlapping-intervals/',dt:'Jun 24'},
+    {n:'Minimum Arrows to Burst Balloons',d:'M',url:'https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/',dt:'Jun 24'},
+    {n:'Job Sequencing Problem',d:'M',url:'https://www.geeksforgeeks.org/job-sequencing-problem/',dt:'Jun 24',gfg:true},
+    {n:'Remove K Digits to Smallest',d:'M',url:'https://leetcode.com/problems/remove-k-digits/',dt:'Jun 24'},
+    {n:'Largest Number — Custom Sort',d:'M',url:'https://leetcode.com/problems/largest-number/',dt:'Jun 24'},
+    {n:'Candy — Rating Distribution',d:'H',url:'https://leetcode.com/problems/candy/',dt:'Jun 24',f:true},
+    {n:'Minimum Platforms Required',d:'M',url:'https://www.geeksforgeeks.org/minimum-number-platforms-required-railwaybus-station/',dt:'Jun 24',gfg:true},
+    {n:'Activity Selection Problem',d:'M',url:'https://www.geeksforgeeks.org/activity-selection-problem-greedy-algo-1/',dt:'Jun 24',gfg:true},
+    {n:'Fractional Knapsack',d:'M',url:'https://www.geeksforgeeks.org/fractional-knapsack-problem/',dt:'Jun 24',gfg:true},
+    {n:'Hand of Straights',d:'M',url:'https://leetcode.com/problems/hand-of-straights/',dt:'Jun 24'},
+  ]},
+  {lb:'Cyclic Sort',ps:[
+    {n:'Missing Number',d:'E',url:'https://leetcode.com/problems/missing-number/',dt:'Jul 1'},
+    {n:'Find All Numbers Disappeared',d:'E',url:'https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/',dt:'Jul 1'},
+    {n:'Set Mismatch',d:'E',url:'https://leetcode.com/problems/set-mismatch/',dt:'Jul 1'},
+    {n:'Find All Duplicates in Array',d:'M',url:'https://leetcode.com/problems/find-all-duplicates-in-an-array/',dt:'Jul 1'},
+    {n:'First Missing Positive',d:'H',url:'https://leetcode.com/problems/first-missing-positive/',dt:'Jul 1',f:true},
+  ]},
+  {lb:'Bit Manipulation',ps:[
+    {n:'Single Number',d:'E',url:'https://leetcode.com/problems/single-number/',dt:'Jun 25'},
+    {n:'Single Number II',d:'M',url:'https://leetcode.com/problems/single-number-ii/',dt:'Jun 25'},
+    {n:'Single Number III',d:'M',url:'https://leetcode.com/problems/single-number-iii/',dt:'Jun 25'},
+    {n:'Number of 1 Bits — Hamming Weight',d:'E',url:'https://leetcode.com/problems/number-of-1-bits/',dt:'Jun 25'},
+    {n:'Counting Bits — DP + Bit',d:'E',url:'https://leetcode.com/problems/counting-bits/',dt:'Jun 25'},
+    {n:'Reverse Bits',d:'E',url:'https://leetcode.com/problems/reverse-bits/',dt:'Jun 25'},
+    {n:'Sum of Two Integers — No + Operator',d:'M',url:'https://leetcode.com/problems/sum-of-two-integers/',dt:'Jun 25'},
+    {n:'Power of Two — n&(n-1)',d:'E',url:'https://leetcode.com/problems/power-of-two/',dt:'Jun 25'},
+    {n:'Bitwise AND of Numbers Range',d:'M',url:'https://leetcode.com/problems/bitwise-and-of-numbers-range/',dt:'Jun 25'},
+    {n:'Maximum XOR of Two Numbers',d:'M',url:'https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/',dt:'Jun 25',f:true},
+    {n:'Subsets Using Bitmask',d:'M',url:'https://www.geeksforgeeks.org/power-set/',dt:'Jun 25',gfg:true},
+  ]},
+  {lb:'Math & Number Theory',ps:[
+    {n:'Pow(x,n) — Fast Power',d:'M',url:'https://leetcode.com/problems/powx-n/',dt:'Jun 25'},
+    {n:'Count Primes — Sieve of Eratosthenes',d:'M',url:'https://leetcode.com/problems/count-primes/',dt:'Jun 25'},
+    {n:'Find Winner Circular Game — Josephus',d:'M',url:'https://leetcode.com/problems/find-the-winner-of-the-circular-game/',dt:'Jun 25'},
+    {n:'Fraction to Recurring Decimal',d:'M',url:'https://leetcode.com/problems/fraction-to-recurring-decimal/',dt:'Jun 25'},
+    {n:'GCD & LCM — Euclidean Algorithm',d:'E',url:'https://www.geeksforgeeks.org/euclidean-algorithms-basic-and-extended/',dt:'Jun 25',gfg:true},
+    {n:'Factorial Trailing Zeroes',d:'M',url:'https://leetcode.com/problems/factorial-trailing-zeroes/',dt:'Jun 25'},
+    {n:'Excel Sheet Column Number',d:'E',url:'https://leetcode.com/problems/excel-sheet-column-number/',dt:'Jun 25'},
+    {n:'Modular Exponentiation',d:'M',url:'https://www.geeksforgeeks.org/modular-exponentiation-power-in-modular-arithmetic/',dt:'Jun 25',gfg:true},
+  ]},
+]},
+{id:'seg',nm:'Segment Tree / BIT + Design',ico:'🌲',note:'Range queries + advanced design — Oracle/Goldman final rounds',subs:[
+  {lb:'Segment Tree & BIT',ps:[
+    {n:'Range Sum Query — Mutable (BIT)',d:'M',url:'https://leetcode.com/problems/range-sum-query-mutable/',dt:'Jun 26'},
+    {n:'Range Sum Query — Immutable',d:'E',url:'https://leetcode.com/problems/range-sum-query-immutable/',dt:'Jun 26'},
+    {n:'Count of Smaller Numbers After Self',d:'H',url:'https://leetcode.com/problems/count-of-smaller-numbers-after-self/',dt:'Jun 26',f:true},
+    {n:'Reverse Pairs — BIT / Merge Sort',d:'H',url:'https://leetcode.com/problems/reverse-pairs/',dt:'Jun 26',f:true},
+    {n:'Count of Range Sum',d:'H',url:'https://leetcode.com/problems/count-of-range-sum/',dt:'Jun 26',f:true},
+    {n:'Segment Tree Implementation',d:'M',url:'https://www.geeksforgeeks.org/segment-tree-set-1-sum-of-given-range/',dt:'Jun 26',gfg:true},
+    {n:'Fenwick Tree / BIT Implementation',d:'M',url:'https://www.geeksforgeeks.org/binary-indexed-tree-or-fenwick-tree-2/',dt:'Jun 26',gfg:true},
+  ]},
+  {lb:'System Design Data Structures',ps:[
+    {n:'Design Twitter — Feed System',d:'M',url:'https://leetcode.com/problems/design-twitter/',dt:'Jun 26'},
+    {n:'LRU Cache',d:'M',url:'https://leetcode.com/problems/lru-cache/',dt:'Jun 2'},
+    {n:'LFU Cache',d:'H',url:'https://leetcode.com/problems/lfu-cache/',dt:'Jun 2',f:true},
+    {n:'Time Based Key-Value Store',d:'M',url:'https://leetcode.com/problems/time-based-key-value-store/',dt:'Jun 26'},
+    {n:'Snapshot Array',d:'M',url:'https://leetcode.com/problems/snapshot-array/',dt:'Jun 26'},
+    {n:'Design Browser History',d:'M',url:'https://leetcode.com/problems/design-browser-history/',dt:'Jun 26'},
+    {n:'Design HashMap',d:'E',url:'https://leetcode.com/problems/design-hashmap/',dt:'Jun 26'},
+  ]},
+]},
+{id:'sql',nm:'SQL — JP Morgan / Oracle / Goldman',ico:'🗄️',note:'Window functions + JOINs + CTEs = 90% of SQL rounds',subs:[
+  {lb:'Window Functions — Most Tested',ps:[
+    {n:'Rank Scores — DENSE_RANK',d:'M',url:'https://leetcode.com/problems/rank-scores/',dt:'Jul 1'},
+    {n:'Nth Highest Salary — OFFSET/RANK',d:'M',url:'https://leetcode.com/problems/nth-highest-salary/',dt:'Jul 1'},
+    {n:'Department Top 3 Salaries — DENSE_RANK',d:'H',url:'https://leetcode.com/problems/department-top-three-salaries/',dt:'Jul 1',f:true},
+    {n:'Consecutive Numbers — LAG',d:'M',url:'https://leetcode.com/problems/consecutive-numbers/',dt:'Jul 1'},
+    {n:'Rising Temperature — LAG/Self Join',d:'E',url:'https://leetcode.com/problems/rising-temperature/',dt:'Jul 1'},
+    {n:'Human Traffic of Stadium — 3 Consecutive',d:'H',url:'https://leetcode.com/problems/human-traffic-of-stadium/',dt:'Jul 1',f:true},
+  ]},
+  {lb:'JOINs & Aggregates',ps:[
+    {n:'Second Highest Salary',d:'M',url:'https://leetcode.com/problems/second-highest-salary/',dt:'Jul 1'},
+    {n:'Department Highest Salary',d:'M',url:'https://leetcode.com/problems/department-highest-salary/',dt:'Jul 1'},
+    {n:'Employees Earning More Than Manager',d:'E',url:'https://leetcode.com/problems/employees-earning-more-than-their-managers/',dt:'Jul 1'},
+    {n:'Customers Who Never Order',d:'E',url:'https://leetcode.com/problems/customers-who-never-order/',dt:'Jul 1'},
+    {n:'Delete Duplicate Emails',d:'E',url:'https://leetcode.com/problems/delete-duplicate-emails/',dt:'Jul 1'},
+    {n:'Trips and Users — Cancel Rate',d:'H',url:'https://leetcode.com/problems/trips-and-users/',dt:'Jul 1',f:true},
+    {n:'Friend Requests II — Most Friends',d:'M',url:'https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/',dt:'Jul 1'},
+    {n:'Game Play Analysis IV',d:'M',url:'https://leetcode.com/problems/game-play-analysis-iv/',dt:'Jul 1'},
+  ]},
+]},
+];
+
+// ═══════════════════════════════════════════════════
+// AIML DATA
+// ═══════════════════════════════════════════════════
+const AIML=[
+  {cat:'ML Core',dt:'Jun 6',t:'Linear & Logistic Regression',qs:['What are the 4 assumptions of Linear Regression? (Linearity, Independence, Homoscedasticity, Normality)','What is the loss function for Logistic Regression? Why not MSE for classification?','L1 (Lasso) vs L2 (Ridge) — what does each do to coefficients and when to use each?','What is the bias-variance tradeoff? Give a concrete example.','Why can\'t you use Linear Regression for classification? (unbounded output, non-linear decision boundary)']},
+  {cat:'ML Core',dt:'Jun 6',t:'Decision Trees & Ensemble Methods',qs:['What is Gini Impurity vs Information Gain (Entropy)? When does each work better?','What is pruning? Pre-pruning (max_depth, min_samples) vs Post-pruning (reduced error)?','How does Random Forest reduce variance compared to a single Decision Tree?','Explain Gradient Boosting intuitively. How does each tree correct the previous?','Key XGBoost hyperparameters: learning_rate, max_depth, n_estimators, subsample, reg_alpha — what does each do?']},
+  {cat:'ML Core',dt:'Jun 7',t:'SVM & KNN & Naive Bayes',qs:['Explain the kernel trick in SVM. What problem does it solve geometrically?','What is the support vector? What is the margin? What is soft-margin vs hard-margin?','What is the curse of dimensionality and how does it affect KNN?','How do you choose K in KNN? What is the effect of K too small vs too large?','What is the conditional independence assumption in Naive Bayes? Why is it "naive"?']},
+  {cat:'ML Core',dt:'Jun 7',t:'Model Evaluation & Feature Engineering',qs:['What is the difference between Precision, Recall, F1? When do you prioritize Recall over Precision?','What is AUC-ROC? What does an AUC of 0.5 mean vs 0.9?','What is the difference between K-fold cross-validation and stratified K-fold?','How do you detect overfitting from train/validation curves?','What is feature selection vs feature extraction? Give techniques for each.']},
+  {cat:'ML Core',dt:'Jun 7',t:'PCA & Clustering',qs:['Explain PCA intuitively — what does it do geometrically?','What is the difference between PCA (unsupervised) and LDA (supervised)?','What is t-SNE? When would you use it over PCA?','Compare KMeans, DBSCAN, Hierarchical Clustering — when to use each?','How do you choose K in KMeans? (Elbow method, Silhouette score)']},
+  {cat:'Deep Learning',dt:'Jun 8',t:'Neural Network Fundamentals',qs:['What is the role of activation functions? Why can\'t we stack linear layers without them?','Compare ReLU, Sigmoid, Tanh, Softmax, GELU — when to use each?','What is the vanishing gradient problem and what causes it?','What is the dying ReLU problem? How do you fix it? (Leaky ReLU, PReLU, ELU)','What is the Universal Approximation Theorem? What does it tell us about width vs depth?']},
+  {cat:'Deep Learning',dt:'Jun 8',t:'Backpropagation & Optimizers',qs:['Explain backpropagation step by step using the chain rule on a simple 2-layer net.','Compare SGD, Momentum, RMSProp, Adam — what does each add over the previous?','What is the learning rate? What happens if too high vs too low? What is a learning rate warmup?','What is He initialization vs Xavier? When to use each?','What is gradient clipping? Why is it necessary for RNNs?']},
+  {cat:'Deep Learning',dt:'Jun 8',t:'Regularization & Normalization',qs:['How does Dropout work? Do you use it at test time? How do you scale activations?','What is Batch Normalization? What problem does it solve? (Internal covariate shift)','What is Layer Normalization vs Batch Normalization? When is LN better? (Transformers use LN, not BN)','What is early stopping and how does it relate to regularization?','What is the difference between L1/L2 regularization applied to neural network weights?']},
+  {cat:'Deep Learning',dt:'Jun 9',t:'CNNs & Computer Vision',qs:['Explain the convolution operation. What is a filter? What is stride? What is padding?','What does pooling do? Max vs Average pooling? What is global average pooling?','Explain ResNet skip connections — what problem do they solve? (Vanishing gradients in deep nets)','What is transfer learning? Feature extraction vs fine-tuning — when to use each?','How does YOLOv8 work at a high level? What is NMS? What are anchor boxes? (From your project)']},
+  {cat:'Deep Learning',dt:'Jun 9',t:'Object Detection & Face Recognition',qs:['What is the difference between image classification, object detection, and segmentation?','How does FaceNet learn face embeddings? What is the triplet loss? Explain the triplet selection.','Why did you choose YOLOv8 over Faster R-CNN in your Border Detection project?','How does ROI filtering work in your surveillance pipeline? Why does it reduce false alarms by 30-40%?','What is the IoU (Intersection over Union) threshold? How does it affect precision/recall?']},
+  {cat:'Deep Learning',dt:'Jun 11',t:'RNN / LSTM / GRU',qs:['Why do vanilla RNNs suffer from vanishing gradients mathematically?','Explain LSTM gates: Forget Gate, Input Gate, Output Gate — write the equations.','What is the cell state in LSTM vs hidden state? How does the cell state avoid vanishing gradients?','How does GRU simplify LSTM? What are its 2 gates? When would you prefer GRU?','What is the difference between one-to-many, many-to-one, and many-to-many architectures?']},
+  {cat:'Transformers',dt:'Jun 12',t:'Attention Mechanism',qs:['Explain self-attention with Q, K, V matrices — write the formula.','Why do we scale by √d_k in attention? What happens without scaling?','What is multi-head attention? What does each head learn differently?','What problem does attention solve that RNNs fundamentally cannot? (Parallelization + long-range dependencies)','What is cross-attention in the Transformer decoder? How is it different from self-attention?']},
+  {cat:'Transformers',dt:'Jun 13',t:'Transformer Architecture',qs:['Describe the full Transformer: Encoder stack, Decoder stack, all sublayers.','What is positional encoding? Why is it necessary? What is the sin/cos formula?','What is the Feed-Forward layer in Transformer? Why is it important?','What is masked self-attention in the Transformer decoder? Why do we mask?','How does the Transformer Encoder differ from the Decoder? (BERT uses encoder, GPT uses decoder)']},
+  {cat:'Transformers',dt:'Jun 13',t:'BERT vs GPT vs T5',qs:['What is Masked Language Modeling in BERT? What is Next Sentence Prediction?','What is causal (autoregressive) language modeling in GPT?','When would you use BERT vs GPT for a task? (classification → BERT, generation → GPT)','What is T5? What is its "text-to-text" framing?','What is fine-tuning? What layers do you typically fine-tune vs freeze?']},
+  {cat:'NLP',dt:'Jun 15',t:'NLP Fundamentals & Word Embeddings',qs:['What is the difference between tokenization, stemming, lemmatization, and POS tagging?','How does Word2Vec work? CBOW vs Skip-gram — which is better for rare words?','What problem do dense word embeddings solve that one-hot encoding cannot?','What are contextual embeddings? How do BERT embeddings differ from Word2Vec?','What is TF-IDF? How does it differ from BM25? When to use each for retrieval?']},
+  {cat:'NLP',dt:'Jun 16',t:'NLP Tasks & Evaluation',qs:['What is BLEU score? What are its known limitations?','What is ROUGE score? When is it used over BLEU?','What is Named Entity Recognition (NER)? How is it typically formulated (sequence labeling)?','What is machine translation? Why did Transformers replace seq2seq with attention?','How does extractive vs abstractive summarization work? Which approach does BERT-based summarization use?']},
+  {cat:'LLMs',dt:'Jun 18',t:'LLM Architecture & Training',qs:['How does GPT generate text token by token? What is temperature? What is top-p (nucleus) sampling?','What is RLHF — Reinforcement Learning from Human Feedback? What is the reward model?','What is the difference between pre-training (SFT) and instruction fine-tuning?','What is a context window? What happens when you exceed it? (truncation, lost in the middle problem)','What is tokenization in LLMs? Explain BPE (Byte Pair Encoding) with an example.']},
+  {cat:'LLMs',dt:'Jun 19',t:'Prompting & In-Context Learning',qs:['What is zero-shot vs few-shot vs one-shot prompting? When does each work best?','What is Chain-of-Thought (CoT) prompting? Why does it help reasoning tasks?','What is in-context learning? Does the model update its weights during it? (No — it doesn\'t)','What is ReAct prompting (Reason + Act)? How do AI agents use it?','What is prompt injection? How would you defend against it in a production system?']},
+  {cat:'LLMs',dt:'Jun 20',t:'LLM Challenges & Efficiency',qs:['What is hallucination in LLMs? What are the 3 main causes?','What is model quantization? Explain INT8 and INT4 quantization and their tradeoffs.','What is knowledge distillation? Give a concrete example from GPT family.','What is the alignment problem? What does RLHF + Constitutional AI address?','What is parameter-efficient fine-tuning? Explain LoRA (Low-Rank Adaptation).']},
+  {cat:'GenAI',dt:'Jun 21',t:'RAG — Retrieval Augmented Generation',qs:['Explain RAG end-to-end: document ingestion → chunking → embedding → storage → retrieval → generation.','What is chunking? What chunk size and overlap would you use and why?','What is a vector database? How is cosine similarity vs dot product used for retrieval?','Why would you use RAG in a project? What specific problem does it solve?','What is Naive RAG vs Advanced RAG? (re-ranking, HyDE — Hypothetical Document Embeddings)']},
+  {cat:'GenAI',dt:'Jun 22',t:'LangGraph & AI Agents',qs:['What is LangGraph? How is it different from LangChain chains?','Explain a LangGraph pipeline: what are the nodes, edges, and state?','What is an AI Agent? What is the difference between an Agent and a Chain?','What is tool use in LLMs? What tools would your agent use?','What is the ReAct framework? How does it combine reasoning and action steps?']},
+  {cat:'GenAI',dt:'Jun 23',t:'Vector Databases & Embeddings',qs:['What is FAISS? How does it index vectors? What is IVF (Inverted File Index)?','What is approximate nearest neighbor (ANN) search? Why not exact search at scale?','Compare FAISS vs Pinecone vs Weaviate — when to use each?','What embedding model would you use for your RAG system and why? (text-embedding-ada-002, all-MiniLM, etc.)','How do you evaluate retrieval quality in a RAG system? (Recall@K, MRR, NDCG)']},
+];
+
+// ═══════════════════════════════════════════════════
+// CORE CS DATA
+// ═══════════════════════════════════════════════════
+const CS=[
+  {cat:'OOP',dt:'May 16',t:'4 Pillars of OOP',qs:['Define Encapsulation, Abstraction, Inheritance, Polymorphism — with a code example each.','What is the difference between encapsulation and abstraction? (encapsulation = hiding data, abstraction = hiding complexity)','What is method overloading vs method overriding? Can you override static methods?','What is multiple inheritance? Why does Java not support it? What is the Diamond Problem?','Can a constructor be private? When would you do this? (Singleton pattern)']},
+  {cat:'OOP',dt:'May 17',t:'SOLID Principles',qs:['Explain each SOLID principle with a real example (S = Single Responsibility, O = Open-Closed, L = Liskov, I = Interface Segregation, D = Dependency Inversion).','What is the Open-Closed Principle? How does polymorphism enable it?','What is the Liskov Substitution Principle? Give an example of a violation.','What is Dependency Injection? How does it implement Dependency Inversion?','What is composition over inheritance? Why is it generally preferred?']},
+  {cat:'OOP',dt:'May 18',t:'Design Patterns',qs:['Explain Singleton pattern. How do you make it thread-safe? (double-checked locking)','What is the Factory vs Abstract Factory pattern? What problem does each solve?','Explain the Observer pattern with a real-world example. (Event listeners, MVC)','What is the Strategy pattern? How does it follow Open-Closed Principle?','What is the Decorator pattern? How is it different from inheritance? When to use it?']},
+  {cat:'OS',dt:'May 19',t:'Processes & Threads',qs:['What is the difference between a process and a thread? What do they share vs not share?','What is a PCB (Process Control Block)? What fields does it contain?','What is context switching? What triggers it? What is its cost?','What is a zombie process? What is an orphan process? How do you fix each?','What are the 5 states of a process? Draw the state transition diagram.']},
+  {cat:'OS',dt:'May 20',t:'CPU Scheduling',qs:['Explain FCFS, SJF (preemptive and non-preemptive), Round Robin, and Priority Scheduling.','What is starvation? Which algorithms cause it? What is aging and how does it fix starvation?','What is the convoy effect? Which algorithm causes it? Why is it bad?','Calculate average waiting time and turnaround time for a given process set using Round Robin.','What is the difference between preemptive and non-preemptive scheduling?']},
+  {cat:'OS',dt:'May 21',t:'Deadlocks',qs:['What are the 4 necessary conditions for deadlock? (Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait)','Explain deadlock prevention vs avoidance vs detection vs recovery.','Explain the Banker\'s Algorithm. What is a safe state?','What is a Resource Allocation Graph (RAG)? How do you detect deadlock from it?','What is a spinlock? When is it better than a mutex? (short critical sections, multi-core)']},
+  {cat:'OS',dt:'May 22',t:'Memory Management',qs:['What is paging? What is the page table? What is the TLB and why does it exist?','What is segmentation? How is it different from paging? What is segmentation fault?','What is virtual memory? What is a page fault? What is thrashing?','Compare page replacement algorithms: FIFO, LRU, Optimal — which is theoretically best? Practical?','What is internal vs external fragmentation? Which occurs with paging vs segmentation?']},
+  {cat:'OS',dt:'May 23',t:'Synchronization',qs:['What is a race condition? Give a concrete example with shared counter.','What is a mutex vs semaphore? When to use each?','Explain the Producer-Consumer problem. Write the solution with semaphores.','What is a monitor in concurrent programming? How is it different from a mutex?','What is deadlock in the context of locking? How does lock ordering prevent it?']},
+  {cat:'DBMS',dt:'May 24',t:'Normalization',qs:['Explain 1NF, 2NF, 3NF, BCNF with examples of violations and how to fix each.','What is a functional dependency? What is a partial vs transitive dependency?','When would you intentionally denormalize a database? What are the tradeoffs?','What is a candidate key vs primary key vs foreign key vs composite key?','Given a relation with functional dependencies, normalize it to BCNF.']},
+  {cat:'DBMS',dt:'May 25',t:'SQL & Indexing',qs:['Write a query to find the Nth highest salary using DENSE_RANK() and ROW_NUMBER().','What is the difference between WHERE and HAVING? When can you use each?','What is a CTE (Common Table Expression) vs a subquery? When is CTE better?','What is a B-tree index? How does it work? What is the difference between clustered and non-clustered?','Write a window function query using LAG() to find rising temperatures over a week.']},
+  {cat:'DBMS',dt:'May 26',t:'Transactions & ACID',qs:['Explain ACID properties with a banking transfer example for each.','What are the 4 isolation levels? (Read Uncommitted, Read Committed, Repeatable Read, Serializable)','What is a dirty read? Non-repeatable read? Phantom read? Which isolation level prevents each?','What is WAL (Write-Ahead Logging)? Why is it used for crash recovery?','What is a deadlock in DBMS? How does the DBMS detect and resolve it?']},
+  {cat:'DBMS',dt:'May 27',t:'NoSQL & CAP Theorem',qs:['Explain the CAP theorem. Why can you only guarantee 2 of 3?','Compare SQL vs NoSQL — when would you choose NoSQL? What are the 4 types of NoSQL?','What is BASE (Basically Available, Soft state, Eventual consistency)? How does it contrast with ACID?','What is database sharding? What are the sharding strategies? (Range, Hash, List, Directory)','What is master-slave vs master-master replication? What are the consistency tradeoffs?']},
+  {cat:'CN',dt:'May 29',t:'OSI Model & TCP/IP',qs:['Name all 7 OSI layers and their functions. What protocols operate at each?','What is the difference between OSI model and TCP/IP model?','What does a router do vs a switch vs a hub? At which OSI layer does each operate?','Explain the TCP 3-way handshake: SYN, SYN-ACK, ACK. What state does each put the connection in?','What is the TCP 4-way termination? Why 4 steps vs 3 for connection?']},
+  {cat:'CN',dt:'May 30',t:'HTTP / DNS / HTTPS',qs:['What is the difference between HTTP and HTTPS? What does TLS/SSL add?','How does DNS resolution work step by step? (browser cache → OS cache → recursive resolver → root server → TLD → authoritative)','What are HTTP status codes? 200, 201, 301, 302, 400, 401, 403, 404, 429, 500, 503.','What is the difference between HTTP/1.1, HTTP/2, HTTP/3? What problem does each solve?','What is REST? What are its 6 constraints? What is idempotency? Which HTTP methods are idempotent?']},
+  {cat:'CN',dt:'May 31',t:'Network Protocols',qs:['What is subnetting? Given a /24 network, how many hosts can you have?','What is the difference between TCP (connection-oriented) and UDP (connectionless)?','What is a CDN? How does it reduce latency? What is a PoP (Point of Presence)?','What is WebSocket? When would you use it over HTTP polling?','What is DHCP? What is NAT? What is the difference between public and private IP?']},
+  {cat:'System Design',dt:'Jun 1',t:'Scalability & Load Balancing',qs:['What is horizontal vs vertical scaling? Pros/cons of each. When do you switch from vertical to horizontal?','What are the types of load balancers? (L4 vs L7) What algorithms do they use? (Round Robin, Least Connections, IP Hash)','What is a reverse proxy? How is it different from a load balancer? (Nginx can be both)','What is rate limiting? What algorithms implement it? (Token bucket, Leaky bucket, Fixed window, Sliding window)','What is sticky session? When is it a problem? How do you eliminate the need for it?']},
+  {cat:'System Design',dt:'Jun 2',t:'Caching',qs:['What is a cache? What is cache hit ratio? How does it affect system performance?','What is Redis vs Memcached? When to use each?','What are cache eviction policies? LRU, LFU, FIFO — when is each appropriate?','What are the 4 cache patterns? Read-through, Write-through, Write-back (Write-behind), Cache-aside (Lazy loading)','What is cache invalidation? What are the 3 main strategies? Which is hardest to implement correctly?']},
+  {cat:'System Design',dt:'Jun 3',t:'Databases at Scale',qs:['What is database sharding? What are the strategies? What is a hotspot problem?','What is message queue? When would you use Kafka vs RabbitMQ?','What is an event-driven architecture? What is eventual consistency?','What is the SAGA pattern for distributed transactions?','What is a circuit breaker pattern? Why is it important in microservices?']},
+  {cat:'System Design',dt:'Jun 4',t:'Design URL Shortener',qs:['How do you generate short unique IDs? (Base62 encoding of auto-increment ID)','What database schema would you use? SQL or NoSQL? Why?','How do you handle 100M URLs with low read latency? (Caching layer)','What HTTP redirect code would you use — 301 vs 302? Why does it matter for analytics?','How would you handle custom aliases? How do you prevent collision?']},
+  {cat:'System Design',dt:'Jun 5',t:'Design News Feed / Twitter',qs:['What is the fanout-on-write vs fanout-on-read problem? Which do you choose for celebrities?','How do you rank the news feed? What signals do you use?','How do you handle the celebrity problem (100M followers for Elon Musk)?','How do you store and serve images/videos at scale? (Object storage + CDN)','How do you design the notification system?']},
+];
+
+// ═══════════════════════════════════════════════════
+// STATE & KEYS
+// ═══════════════════════════════════════════════════
+const DSA_T=DSA.reduce((a,t)=>a+t.subs.reduce((b,s)=>b+s.ps.length,0),0);
+const AIML_T=AIML.length,CS_T=CS.length;
+const AIML_Q_T=AIML.reduce((a,t)=>a+t.qs.length,0);
+const CS_Q_T=CS.reduce((a,t)=>a+t.qs.length,0);
+
+function dk(tid,si,pi){return`d_${tid}_${si}_${pi}`}
+function ak(i){return`a_${i}`}
+function aqk(ti,qi){return`aq_${ti}_${qi}`}
+function ck(i){return`c_${i}`}
+function cqk(ti,qi){return`cq_${ti}_${qi}`}
+function dayk(d){return`day_${d}`}
+
+// ═══════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ═══════════════════════════════════════════════════
+// SCHEDULE
+// ═══════════════════════════════════════════════════
+function pd(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function fmt(s){const dt=pd(s);return`${WD[dt.getDay()]} ${dt.getDate()} ${MN[dt.getMonth()]}`;}
+function isToday(s){const dt=pd(s),n=new Date();return dt.getFullYear()===n.getFullYear()&&dt.getMonth()===n.getMonth()&&dt.getDate()===n.getDate();}
+function isPast(s){return pd(s)<new Date(new Date().setHours(0,0,0,0));}
+
+function buildSchedule(){
+  const td=SCHED.find(d=>isToday(d.d))||SCHED.find(d=>!isPast(d.d))||SCHED[SCHED.length-1];
+  const idx=SCHED.indexOf(td)+1;
+
+  // Group into weeks
+  const weeks=[];let c=[];
+  SCHED.forEach((d,i)=>{c.push(d);if((i+1)%7===0||i===SCHED.length-1){weeks.push([...c]);c=[];}});
+
+  document.getElementById('schedWrap').innerHTML=weeks.map((wk,wi)=>{
+    const dc=wk.filter(d=>S[dayk(d.d)]).length;
+    const hasToday=wk.some(d=>isToday(d.d));
+    return`<div class="week-card">
+      <div class="week-head" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'':'none'">
+        <span class="wh-title">WEEK ${wi+1}</span>
+        <span class="wh-prog">${dc}/${wk.length} days</span>
+      </div>
+      <div class="week-days" style="${!hasToday&&wi>0?'display:none':''}">
+        ${wk.map((d,di)=>{
+          const done=!!S[dayk(d.d)];
+          const today=isToday(d.d);
+          return`<div class="day-row${today?' is-today':''}${done?' is-done':''}" id="dr_${d.d}">
+            <div class="dr-date">
+              <div class="dr-wd" style="font-size:0.5rem;">DAY</div>
+              <div class="dr-dd" style="${today?'color:var(--gold)':'color:var(--c1)'}">${di+1}</div>
+              ${today?'<div class="today-pip">TODAY</div>':''}
+            </div>
+            <div class="dr-dsa">
+              <div class="dr-sec-lbl">☀️ DSA</div>
+              <div class="dr-topic">${d.dsa}</div>
+              <div class="dr-sub">${d.dsaSub.split('·').slice(0,3).join('·')}${d.dsaSub.split('·').length>3?'…':''}</div>
+            </div>
+            <div class="dr-eve">
+              <div class="dr-sec-lbl">🌙 Theory</div>
+              <div class="dr-topic">${d.eve}</div>
+              <span class="dr-pill ${d.cat==='AIML'?'pill-aiml':'pill-cs'}">${d.cat}</span>
+            </div>
+            <div class="dr-chk-wrap" onclick="toggleDay('${d.d}')">
+              <div class="dr-chk"></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDay(d){
+  const k=dayk(d);S[k]?delete S[k]:(S[k]=true);sv(S);
+  document.getElementById('dr_'+d)?.classList.toggle('is-done',!!S[k]);
+}
+
+// ═══════════════════════════════════════════════════
+// DSA RENDER
+// ═══════════════════════════════════════════════════
+let dsaDiffF='all';
+function buildDSA(){
+  document.getElementById('dsaContent').innerHTML=DSA.map(t=>{
+    let tot=0;t.subs.forEach(s=>tot+=s.ps.length);
+    return`<div class="t-block" id="tb_${t.id}">
+      <div class="t-hd">
+        <span class="t-ico">${t.ico}</span>
+        <span class="t-nm">${t.nm.toUpperCase()}</span>
+        <span class="t-note">${t.note}</span>
+        <div class="t-pw" data-tp="${t.id}">
+          <div class="t-pn">0/${tot}</div>
+          <div class="t-bar"><div class="t-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      ${t.subs.map((s,si)=>`
+        <div class="sub-lbl">▸ ${s.lb}</div>
+        <div class="p-list">
+          ${s.ps.map((p,pi)=>{
+            const k=dk(t.id,si,pi);
+            return`<div class="p-row${S[k]?' done':''}" data-dk="${k}" data-d="${p.d}" data-f="${p.f?'1':'0'}" onclick="toggleDSA('${t.id}',${si},${pi})">
+              <div class="chk"></div>
+              <div><div class="p-nm">${p.n}${p.f?'<span class="faang-badge">FAANG</span>':''}</div><div class="p-pat">▸ ${s.lb}</div></div>
+              <div class="diff d${p.d}">${p.d==='E'?'Easy':p.d==='M'?'Medium':'Hard'}</div>
+              <div class="p-date">${p.dt}</div>
+              <a class="p-lnk${p.gfg?' g':''}" href="${p.url}" target="_blank" onclick="event.stopPropagation()">${p.gfg?'GFG ↗':'LC ↗'}</a>
+            </div>`;
+          }).join('')}
+        </div>
+      `).join('')}
+    </div>`;
+  }).join('');
+  updateDSAStat();
+  DSA.forEach(t=>updTBar(t.id));
+}
+
+function toggleDSA(tid,si,pi){
+  const k=dk(tid,si,pi);S[k]?delete S[k]:(S[k]=true);sv(S);
+  document.querySelector(`[data-dk="${k}"]`).classList.toggle('done',!!S[k]);
+  updateDSAStat();updTBar(tid);updateMegaProg();
+}
+
+function updTBar(tid){
+  const t=DSA.find(x=>x.id===tid);
+  let tot=0,dn=0;t.subs.forEach((s,si)=>s.ps.forEach((_,pi)=>{tot++;if(S[dk(tid,si,pi)])dn++;}));
+  const el=document.querySelector(`[data-tp="${tid}"]`);
+  if(!el)return;
+  el.querySelector('.t-pn').textContent=`${dn}/${tot}`;
+  el.querySelector('.t-fill').style.width=Math.round((dn/tot)*100)+'%';
+}
+
+function updateDSAStat(){
+  const n=Object.keys(S).filter(k=>k.startsWith('d_')).length;
+  let e=0,m=0,h=0,fa=0;
+  DSA.forEach(t=>t.subs.forEach((s,si)=>s.ps.forEach((p,pi)=>{
+    if(S[dk(t.id,si,pi)]){
+      if(p.d==='E')e++;else if(p.d==='M')m++;else h++;
+      if(p.f)fa++;
+    }
+  })));
+  document.getElementById('dsaStat').innerHTML=
+    `<div class="sb"><div class="sb-n" style="color:var(--c1)">${n}</div><div class="sb-l">Solved</div></div>`+
+    `<div class="sb"><div class="sb-n" style="color:var(--dim)">${DSA_T-n}</div><div class="sb-l">Left</div></div>`+
+    `<div class="sb"><div class="sb-n" style="color:var(--E)">${e}</div><div class="sb-l">Easy</div></div>`+
+    `<div class="sb"><div class="sb-n" style="color:var(--M)">${m}</div><div class="sb-l">Medium</div></div>`+
+    `<div class="sb"><div class="sb-n" style="color:var(--H)">${h}</div><div class="sb-l">Hard</div></div>`+
+    `<div class="sb"><div class="sb-n" style="color:var(--c3)">${fa}</div><div class="sb-l">FAANG Done</div></div>`;
+}
+
+function setDiff(d,el){
+  dsaDiffF=d;
+  document.querySelectorAll('#tab-dsa .fbtn:not(.danger)').forEach(b=>{b.className='fbtn';});
+  el.classList.add(d==='all'?'on':d==='E'?'onE':d==='M'?'onM':'onH');
+  dsaFilter();
+}
+
+function dsaFilter(){
+  const q=document.getElementById('dsaSrch').value.toLowerCase();
+  document.querySelectorAll('.p-row').forEach(r=>{
+    const nm=r.querySelector('.p-nm')?.textContent.toLowerCase()||'';
+    const pat=r.querySelector('.p-pat')?.textContent.toLowerCase()||'';
+    const rd=r.dataset.d;const rf=r.dataset.f;
+    const diffOk=dsaDiffF==='all'||(dsaDiffF==='F'?rf==='1':rd===dsaDiffF);
+    const srchOk=!q||nm.includes(q)||pat.includes(q);
+    r.classList.toggle('gone',!diffOk||!srchOk);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// AIML RENDER
+// ═══════════════════════════════════════════════════
+function buildAIML(){
+  const cats=[...new Set(AIML.map(t=>t.cat))];
+  document.getElementById('aimlFilters').innerHTML=
+    `<button class="fbtn on" onclick="filterList('aiml','all',this)">All</button>`+
+    cats.map(c=>`<button class="fbtn" onclick="filterList('aiml','${c}',this)">${c}</button>`).join('')+
+    `<button class="fbtn danger" onclick="resetSec('aiml')">Reset</button>`;
+
+  document.getElementById('aimlContent').innerHTML=AIML.map((t,i)=>`
+    <div class="topic-card aiml-tc${S[ak(i)]?' done':''}" id="ac_${i}" data-cat="${t.cat}">
+      <div class="tc-head">
+        <div class="tc-chk" onclick="toggleAIML(${i})"></div>
+        <div class="tc-info">
+          <div class="tc-title-txt">${t.t}</div>
+          <div class="tc-meta">
+            <span class="tc-date date-aiml">📅 ${t.dt}</span>
+            <span class="tc-cat">${t.cat}</span>
+          </div>
+        </div>
+        <div class="tc-toggle" onclick="toggleBody('ab_${i}',this)">▼ expand</div>
+      </div>
+      <div class="tc-body" id="ab_${i}">
+        <ul class="iq-list">
+          ${t.qs.map((q,qi)=>`
+            <li class="iq-li${S[aqk(i,qi)]?' done':''}" onclick="toggleAIMLQ(${i},${qi})">
+              <div class="iq-chk"></div>
+              <div class="iq-txt">${q}</div>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </div>`).join('');
+}
+
+function toggleAIML(i){const k=ak(i);S[k]?delete S[k]:(S[k]=true);sv(S);document.getElementById('ac_'+i).classList.toggle('done',!!S[k]);updateMegaProg();}
+function toggleAIMLQ(ti,qi){const k=aqk(ti,qi);S[k]?delete S[k]:(S[k]=true);sv(S);document.querySelector(`[onclick="toggleAIMLQ(${ti},${qi})"]`).classList.toggle('done',!!S[k]);}
+
+// ═══════════════════════════════════════════════════
+// CORE CS RENDER
+// ═══════════════════════════════════════════════════
+function buildCS(){
+  const cats=[...new Set(CS.map(t=>t.cat))];
+  document.getElementById('csFilters').innerHTML=
+    `<button class="fbtn on" onclick="filterList('cs','all',this)">All</button>`+
+    cats.map(c=>`<button class="fbtn" onclick="filterList('cs','${c}',this)">${c}</button>`).join('')+
+    `<button class="fbtn danger" onclick="resetSec('cs')">Reset</button>`;
+
+  document.getElementById('csContent').innerHTML=CS.map((t,i)=>`
+    <div class="topic-card cs-tc${S[ck(i)]?' done':''}" id="cc_${i}" data-cat="${t.cat}">
+      <div class="tc-head">
+        <div class="tc-chk" onclick="toggleCS(${i})" style="border-color:var(--gold)"></div>
+        <div class="tc-info">
+          <div class="tc-title-txt">${t.t}</div>
+          <div class="tc-meta">
+            <span class="tc-date date-cs">📅 ${t.dt}</span>
+            <span class="tc-cat">${t.cat}</span>
+          </div>
+        </div>
+        <div class="tc-toggle" onclick="toggleBody('cb_${i}',this)">▼ expand</div>
+      </div>
+      <div class="tc-body" id="cb_${i}">
+        <ul class="iq-list">
+          ${t.qs.map((q,qi)=>`
+            <li class="iq-li${S[cqk(i,qi)]?' done':''}" onclick="toggleCSQ(${i},${qi})">
+              <div class="iq-chk"></div>
+              <div class="iq-txt">${q}</div>
+            </li>`).join('')}
+        </ul>
+      </div>
+    </div>`).join('');
+}
+
+function toggleCS(i){
+  const k=ck(i);S[k]?delete S[k]:(S[k]=true);sv(S);
+  const el=document.getElementById('cc_'+i);
+  el.classList.toggle('done',!!S[k]);
+  if(S[k]){el.querySelector('.tc-chk').style.background='var(--gold)';el.querySelector('.tc-chk').style.borderColor='var(--gold)';}
+  else{el.querySelector('.tc-chk').style.background='';el.querySelector('.tc-chk').style.borderColor='var(--gold)';}
+  updateMegaProg();
+}
+function toggleCSQ(ti,qi){const k=cqk(ti,qi);S[k]?delete S[k]:(S[k]=true);sv(S);document.querySelector(`[onclick="toggleCSQ(${ti},${qi})"]`).classList.toggle('done',!!S[k]);}
+
+// ═══════════════════════════════════════════════════
+// SHARED HELPERS
+// ═══════════════════════════════════════════════════
+function toggleBody(id,btn){
+  const b=document.getElementById(id);b.classList.toggle('open');
+  btn.textContent=b.classList.contains('open')?'▲ collapse':'▼ expand';
+}
+
+function filterList(tab,cat,el){
+  const prefix=tab==='aiml'?'aiml-tc':'cs-tc';
+  document.querySelectorAll(`#${tab==='aiml'?'aimlContent':'csContent'} .topic-card`).forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+  document.querySelectorAll(`#tab-${tab} .fbtn:not(.danger)`).forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function resetSec(sec){
+  if(!confirm(`Reset all ${sec.toUpperCase()} progress?`))return;
+  Object.keys(S).filter(k=>k.startsWith(sec==='dsa'?'d_':sec==='aiml'?'a':'c')).forEach(k=>delete S[k]);
+  sv(S);location.reload();
+}
+
+// ═══════════════════════════════════════════════════
+// MEGA PROGRESS
+// ═══════════════════════════════════════════════════
+function updateMegaProg(){
+  const dn=Object.keys(S).filter(k=>k.startsWith('d_')).length;
+  const an=Object.keys(S).filter(k=>k.startsWith('a_')).length;
+  const cn=Object.keys(S).filter(k=>k.startsWith('c_')).length;
+  const dp=Math.round((dn/DSA_T)*100);
+  const ap=Math.round((an/AIML_T)*100);
+  const cp=Math.round((cn/CS_T)*100);
+  document.getElementById('pb-dsa').style.width=dp+'%';document.getElementById('pp-dsa').textContent=dp+'%';
+  document.getElementById('pb-aiml').style.width=ap+'%';document.getElementById('pp-aiml').textContent=ap+'%';
+  document.getElementById('pb-cs').style.width=cp+'%';document.getElementById('pp-cs').textContent=cp+'%';
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+buildSchedule();
+buildDSA();
+buildAIML();
+buildCS();
+updateMegaProg();
+</script>
+</body>
+</html>
